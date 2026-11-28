@@ -113,6 +113,49 @@ dialog h2{font-size:22px;margin-bottom:8px}
 .c-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 20px;border-radius:999px;font-weight:600;max-width:calc(100% - 32px);text-align:center;z-index:50}
 .center{text-align:center}
+/* Boutiques */
+.bq-top{display:flex;gap:8px;flex-wrap:wrap}
+.bq-top input{flex:1 1 180px;min-width:0;min-height:44px;border-radius:14px;border:2px solid var(--line);background:var(--card);padding:0 12px;font:inherit}
+.bq-top input:focus{border-color:var(--coral);outline:none}
+.tscroll{overflow-x:auto;margin:0 -16px;padding:0 16px 4px}
+.bq-tab{width:100%;min-width:600px;border-collapse:separate;border-spacing:0;font-size:14.5px;background:var(--card);border:2px solid var(--line);border-radius:18px;overflow:hidden}
+.bq-tab th{font-size:13px;color:var(--muted);text-align:left;padding:10px;border-bottom:2px solid var(--line);font-weight:700;white-space:nowrap}
+.bq-tab td{padding:10px;border-bottom:1px solid var(--line);vertical-align:middle}
+.bq-tab tbody tr:last-child td{border-bottom:0}
+.bq-tab tbody tr{cursor:pointer}.bq-tab tbody tr:hover{background:var(--bg)}
+.bq-open{background:none;border:0;padding:0;text-align:left;color:var(--ink);font-family:'Fredoka',sans-serif;font-weight:600;font-size:16px}
+.sf{display:flex;flex-direction:column;gap:14px}
+.sf fieldset{border:2px solid var(--line);border-radius:22px;background:var(--card);padding:12px 16px 16px;margin:0;display:flex;flex-direction:column;gap:6px;min-width:0}
+.sf legend{font-family:'Fredoka',sans-serif;font-weight:600;font-size:19px;padding:0 6px;margin-left:-6px}
+.sf .lbl{font-weight:700;font-size:14px;margin-top:6px}
+.sf .opt{font-weight:600;color:var(--muted)}
+.sf input[type=text],.sf input[type=url],.sf input[type=tel],.sf select,.sf textarea{width:100%;min-height:46px;border-radius:14px;border:2px solid var(--line);background:var(--bg);padding:0 12px;font:inherit;color:var(--ink)}
+.sf textarea{padding:10px 12px;min-height:120px;resize:vertical;line-height:1.45}
+.sf input:focus,.sf select:focus,.sf textarea:focus{border-color:var(--coral);outline:none}
+.sf [aria-invalid=true]{border-color:var(--coral-strong)!important;background:#FFF7F4!important}
+.sf .help{font-size:13.5px;color:var(--muted);margin:2px 0 0}
+.sf-checks{display:flex;flex-wrap:wrap;gap:8px;border-radius:16px}
+.sf-checks.inv{outline:2px solid var(--coral-strong);outline-offset:4px}
+.sf-ck{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:2px solid var(--line);border-radius:999px;background:var(--bg);font-weight:700;font-size:15px;cursor:pointer}
+.sf-ck input{width:20px;height:20px;accent-color:var(--coral-strong);margin:0}
+.sf-ck:has(input:checked){border-color:var(--coral-strong);background:var(--coral-soft);color:var(--coral-strong)}
+.sf-row{display:grid;grid-template-columns:1fr 2fr;gap:10px}
+.sf-img{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.sf-thumb{width:84px;height:84px;border-radius:14px;border:2px dashed var(--line);background:var(--bg);display:grid;place-items:center;color:var(--muted);font-size:12.5px;font-weight:600;flex:none;overflow:hidden;text-align:center;line-height:1.25;padding:0}
+.sf-thumb.round{border-radius:50%}
+.sf-thumb img{width:100%;height:100%;object-fit:cover}
+.sf-pics{display:flex;gap:14px;flex-wrap:wrap;padding-top:6px}
+.sf-pic{position:relative}
+.sf-pic button{position:absolute;top:-8px;right:-8px;width:30px;height:30px;border-radius:50%;border:0;background:var(--ink);color:#fff;font-size:18px;line-height:1}
+.sf-addpic{cursor:pointer;color:var(--coral-strong);font-family:inherit}
+.sf-file{position:fixed;left:-9999px;opacity:0;width:1px;height:1px}
+.sf-status{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.sf-bar{display:flex;flex-wrap:wrap;gap:8px;position:sticky;bottom:0;z-index:2;background:var(--bg);padding:12px 0 calc(12px + env(safe-area-inset-bottom,0px));border-top:2px solid var(--line)}
+.sf-bar .btn{flex:1 1 140px}
+@media (max-width:600px){.sf-bar{position:static;border-top:0;padding-top:4px}}
+.sf-errs ul{margin:6px 0 0;padding-left:20px;font-weight:600}
+#bqPrevDlg{padding:12px;width:min(420px,calc(100% - 16px));max-width:none}
+#bqPrevDlg iframe{display:block;width:100%;height:min(760px,calc(100dvh - 150px));border:2px solid var(--line);border-radius:18px;background:var(--bg)}
 </style>
 </head>
 <body>
@@ -256,7 +299,79 @@ dialog h2{font-size:22px;margin-bottom:8px}
       <section class="sec"><h2 data-i18n="stRegions"></h2><div id="st-regions"></div></section>
       <p class="empty" data-i18n="stSoon"></p>
     </div>
-    <div id="tab-shops" role="tabpanel" class="hidden"><div class="soon-box"><h2 data-i18n="shopsT"></h2><p data-i18n="soonP"></p><p style="margin-top:10px" data-i18n="shopsP"></p></div></div>
+    <div id="tab-shops" role="tabpanel" class="hidden">
+      <!-- Liste des boutiques -->
+      <div id="bq-listv" class="sec">
+        <div class="sec-h"><h2>Boutiques</h2><span class="count" id="bq-count">0</span></div>
+        <p class="empty">Vous encodez vous-même les boutiques reçues par e-mail. Une boutique <strong>publiée</strong> apparaît aussitôt dans l'app (page Boutique) ; un <strong>brouillon</strong> reste invisible.</p>
+        <div class="bq-top"><input type="search" id="bq-q" placeholder="Rechercher par nom" aria-label="Rechercher une boutique par nom" autocomplete="off"><button class="btn btn-primary" type="button" id="bq-add">+ Ajouter une boutique</button></div>
+        <div id="bq-table"></div>
+      </div>
+
+      <!-- Formulaire d'ajout / modification -->
+      <form id="bq-form" class="sf hidden" novalidate>
+        <button type="button" class="linkbtn" id="sf-back" style="align-self:flex-start">← Retour à la liste</button>
+        <div class="sf-status"><h2 id="sf-title" style="font-size:24px"></h2><span id="sf-state"></span></div>
+
+        <fieldset><legend>Identité</legend>
+          <label class="lbl" for="sf-nom">Nom de la boutique *</label><input type="text" id="sf-nom" maxlength="80" autocomplete="off">
+          <label class="lbl" for="sf-slogan">Slogan <span class="opt">(facultatif)</span></label><input type="text" id="sf-slogan" maxlength="160" autocomplete="off" placeholder="Sans guillemets : ils sont ajoutés dans l'app">
+          <span class="lbl">Logo <span class="opt">(rond dans l'app)</span></span><div class="sf-img" id="sf-logo-box"></div>
+          <span class="lbl">Photo principale <span class="opt">(grande photo en haut de la fiche)</span></span><div class="sf-img" id="sf-main-box"></div>
+          <p class="help">Les images sont réduites et compressées automatiquement avant l'envoi.</p>
+        </fieldset>
+
+        <fieldset><legend>Type</legend>
+          <span class="lbl">Boutique * <span class="opt">(au moins une case)</span></span>
+          <div class="sf-checks" id="sf-type"><label class="sf-ck"><input type="checkbox" id="sf-phys">Physique</label><label class="sf-ck"><input type="checkbox" id="sf-online">En ligne</label></div>
+          <span class="lbl">Pour * <span class="opt">(au moins une case)</span></span>
+          <div class="sf-checks" id="sf-animal"><label class="sf-ck"><input type="checkbox" id="sf-dog">Chien</label><label class="sf-ck"><input type="checkbox" id="sf-cat">Chat</label></div>
+        </fieldset>
+
+        <fieldset id="sf-addr-b" class="hidden"><legend>Adresse du magasin</legend>
+          <label class="lbl" for="sf-rue">Rue et numéro *</label><input type="text" id="sf-rue" maxlength="120" autocomplete="off">
+          <div class="sf-row"><div><label class="lbl" for="sf-cp">Code postal *</label><input type="text" id="sf-cp" inputmode="numeric" maxlength="5" autocomplete="off"></div><div><label class="lbl" for="sf-ville">Ville *</label><input type="text" id="sf-ville" maxlength="80" autocomplete="off"></div></div>
+          <label class="lbl" for="sf-pays">Pays *</label><select id="sf-pays"><option value="BE">Belgique</option><option value="FR">France</option></select>
+        </fieldset>
+
+        <fieldset id="sf-zone-b" class="hidden"><legend>Boutique en ligne</legend>
+          <label class="lbl" for="sf-zone">Zone de livraison *</label><input type="text" id="sf-zone" maxlength="120" autocomplete="off" placeholder="Ex. Livraison en Belgique et en France">
+        </fieldset>
+
+        <fieldset><legend>Liens <span class="opt" style="font-family:Nunito,sans-serif;font-size:14px">(tous facultatifs)</span></legend>
+          <p class="help">Chaque bouton n'apparaît dans l'app que si le champ est rempli.</p>
+          <label class="lbl" for="sf-ig">Instagram</label><input type="url" id="sf-ig" maxlength="300" placeholder="https://www.instagram.com/…" autocomplete="off">
+          <label class="lbl" for="sf-fb">Facebook</label><input type="url" id="sf-fb" maxlength="300" placeholder="https://www.facebook.com/…" autocomplete="off">
+          <label class="lbl" for="sf-web">Site web</label><input type="url" id="sf-web" maxlength="300" placeholder="https://…" autocomplete="off">
+          <label class="lbl" for="sf-tel">Téléphone</label><input type="tel" id="sf-tel" maxlength="25" placeholder="Ex. +32 2 123 45 67" autocomplete="off">
+        </fieldset>
+
+        <fieldset><legend>Le mot de la boutique</legend>
+          <label class="lbl" for="sf-mot">Texte de la boutique <span class="opt">(l'app tutoie : « te conseiller »…)</span></label><textarea id="sf-mot" maxlength="1500"></textarea>
+        </fieldset>
+
+        <fieldset><legend>Marque maison <span class="opt" style="font-family:Nunito,sans-serif;font-size:14px">(facultatif)</span></legend>
+          <label class="lbl" for="sf-mmn">Nom de la marque</label><input type="text" id="sf-mmn" maxlength="80" autocomplete="off">
+          <label class="lbl" for="sf-mmt">Description</label><textarea id="sf-mmt" maxlength="800" style="min-height:90px"></textarea>
+        </fieldset>
+
+        <fieldset><legend>Catégories</legend>
+          <p class="help">Elles s'affichent dans « On y trouve » et servent à la recherche de l'app.</p>
+          <div class="sf-checks" id="sf-cats"></div>
+        </fieldset>
+
+        <fieldset><legend>Pourquoi Swouf l'a choisie</legend>
+          <label class="lbl" for="sf-pq">Votre petit mot <span class="opt">(affiché avec la photo de Charly)</span></label><textarea id="sf-pq" maxlength="800" style="min-height:90px"></textarea>
+        </fieldset>
+
+        <fieldset><legend>Photos du lieu <span class="opt" style="font-family:Nunito,sans-serif;font-size:14px">(3 maximum)</span></legend>
+          <div class="sf-pics" id="sf-pics"></div>
+        </fieldset>
+
+        <div class="msg msg-warn sf-errs hidden" id="sf-errs" role="alert" tabindex="-1"></div>
+        <div class="sf-bar" id="sf-bar"></div>
+      </form>
+    </div>
   </main>
 
   <dialog id="sanDlg" aria-labelledby="sd-title">
@@ -281,6 +396,12 @@ dialog h2{font-size:22px;margin-bottom:8px}
       <p class="err" id="vd-err"></p>
       <div class="c-btns"><button class="btn btn-ghost" type="button" id="vd-cancel" data-i18n="cancel"></button><button class="btn btn-primary" type="submit" id="vd-save"></button></div>
     </form>
+  </dialog>
+
+  <dialog id="bqPrevDlg" aria-label="Aperçu de la fiche dans l'app">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 4px 10px"><h2 style="margin:0;font-size:20px">Aperçu dans l'app</h2><button class="btn btn-ghost" type="button" id="bq-prev-close">Fermer</button></div>
+    <iframe id="bq-frame" title="Aperçu de la fiche boutique" src="about:blank"></iframe>
+    <p class="empty" style="font-size:13px;margin:8px 4px 0">Ce que vous voyez correspond au formulaire, même si ce n'est pas encore enregistré.</p>
   </dialog>
 
   <dialog id="confirm" aria-labelledby="c-title">
@@ -372,7 +493,7 @@ const TABS = [
   {id:'ebooks',  label:'tabEbooks',  open:()=>loadEbooks()},
   {id:'del',     label:'tabDel',     open:()=>loadDel()},
   {id:'stats',   label:'tabStats',   open:()=>loadStats()},
-  {id:'shops',   label:'tabShops',   soon:true},
+  {id:'shops',   label:'tabShops',   open:()=>loadShops()},
 ];
 function buildTabs(){
   $('#tabs').innerHTML = TABS.map(t=>`<button class="tab" role="tab" id="t-${t.id}" aria-controls="tab-${t.id}" aria-selected="false">${esc(T(t.label))}${t.soon?`<span class="soon">· ${esc(T('soon'))}</span>`:''}</button>`).join('');
@@ -816,6 +937,184 @@ function renderStats(d){
   $('#st-breeds').innerHTML = bars(d.top_breeds, n=>n);
   $('#st-regions').innerHTML = bars(d.by_region, n=>COUNTRY[n]||n);
 }
+
+/* ===== Onglet Boutiques : encodées ici, publiées dans l'app (page Boutique) ===== */
+const BQ_CATS = [['alimentation','Alimentation'],['friandises','Friandises'],['accessoires','Accessoires'],['couchage','Couchage'],['jouets','Jouets'],['hygiene','Hygiène et soins'],['vetements','Vêtements'],['voyage','Voyage et transport'],['fait_main','Fait main']];
+let bqRows = [], bqCur = null, bqImgs = {logo:null, main:null, pics:[]}, bqDirty = false, bqBusy = false;
+const bqNorm = s => String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+const bqPub = p => p ? sb.storage.from('boutiques').getPublicUrl(p).data.publicUrl : '';
+const bqSrc = it => it ? (it.url || bqPub(it.path)) : '';
+const bqFormOpen = () => !$('#bq-form').classList.contains('hidden');
+$('#sf-cats').innerHTML = BQ_CATS.map(([k,l])=>`<label class="sf-ck"><input type="checkbox" value="${k}">${esc(l)}</label>`).join('');
+
+async function loadShops(){
+  const { data, error } = await sb.from('boutiques').select('*').order('updated_at', {ascending:false});
+  if(error){ console.error(error); toast(T('errLoad')); return; }
+  bqRows = data || []; renderShopList();
+}
+function renderShopList(){
+  const q = bqNorm($('#bq-q').value.trim());
+  const rows = bqRows.filter(r => !q || bqNorm(r.nom).includes(q));
+  $('#bq-count').textContent = bqRows.length;
+  const d = iso => new Date(iso).toLocaleDateString('fr-BE', {day:'2-digit', month:'2-digit', year:'numeric'});
+  $('#bq-table').innerHTML = !bqRows.length ? '<p class="empty">Aucune boutique pour l\'instant. Cliquez sur « Ajouter une boutique ».</p>'
+    : !rows.length ? '<p class="empty">Aucune boutique ne porte ce nom.</p>'
+    : `<div class="tscroll"><table class="bq-tab"><thead><tr><th>Nom</th><th>Ville</th><th>Type</th><th>Pour</th><th>Statut</th><th>Modifiée</th></tr></thead><tbody>${rows.map(r=>`<tr data-id="${esc(r.id)}"><td><button type="button" class="bq-open" data-id="${esc(r.id)}">${esc(r.nom)}</button></td><td>${esc(r.physique ? (r.ville||'') : 'En ligne')}</td><td>${[r.physique&&'Physique', r.en_ligne&&'En ligne'].filter(Boolean).join(' · ')}</td><td>${[r.chien&&'Chien', r.chat&&'Chat'].filter(Boolean).join(' · ')}</td><td>${r.publiee?'<span class="tag tag-good">Publiée</span>':'<span class="tag tag-warn">Brouillon</span>'}</td><td>${d(r.updated_at)}</td></tr>`).join('')}</tbody></table></div>`;
+  $('#bq-table').querySelectorAll('tr[data-id]').forEach(tr => tr.onclick = () => openShopForm(bqRows.find(r=>r.id===tr.dataset.id)));
+}
+$('#bq-q').addEventListener('input', renderShopList);
+$('#bq-add').onclick = () => openShopForm(null);
+
+/* --- formulaire --- */
+function openShopForm(row){
+  bqCur = row ? Object.assign({}, row) : null; const r = row || {};
+  const set = (id, v) => { $('#'+id).value = v == null ? '' : v; };
+  set('sf-nom', r.nom); set('sf-slogan', r.slogan); set('sf-rue', r.adresse_rue); set('sf-cp', r.code_postal); set('sf-ville', r.ville); $('#sf-pays').value = r.pays || 'BE';
+  set('sf-zone', r.zone_livraison); set('sf-ig', r.instagram); set('sf-fb', r.facebook); set('sf-web', r.site_web); set('sf-tel', r.telephone);
+  set('sf-mot', r.mot_boutique); set('sf-mmn', r.marque_maison_nom); set('sf-mmt', r.marque_maison_texte); set('sf-pq', r.pourquoi_swouf);
+  $('#sf-phys').checked = !!r.physique; $('#sf-online').checked = !!r.en_ligne; $('#sf-dog').checked = !!r.chien; $('#sf-cat').checked = !!r.chat;
+  $('#sf-cats').querySelectorAll('input').forEach(i => i.checked = (r.categories||[]).includes(i.value));
+  bqImgs = { logo: r.logo ? {path:r.logo} : null, main: r.photo_principale ? {path:r.photo_principale} : null, pics: (r.photos_lieu||[]).map(p=>({path:p})) };
+  bqClearErrs(); bqToggleBlocks(); bqRenderImgs(); bqRenderHead(); bqDirty = false;
+  $('#bq-listv').classList.add('hidden'); $('#bq-form').classList.remove('hidden'); window.scrollTo(0,0);
+}
+function bqRenderHead(){
+  $('#sf-title').textContent = bqCur ? bqCur.nom : 'Nouvelle boutique';
+  $('#sf-state').innerHTML = !bqCur ? '<span class="tag tag-warn">Pas encore enregistrée</span>' : bqCur.publiee ? '<span class="tag tag-good">Publiée · visible dans l\'app</span>' : '<span class="tag tag-warn">Brouillon · invisible dans l\'app</span>';
+  const pub = bqCur && bqCur.publiee;
+  $('#sf-bar').innerHTML = `<button type="button" class="btn btn-soft" id="sf-prev">👁 Aperçu</button>`
+    + (pub ? `<button type="button" class="btn btn-primary" id="sf-pub">Enregistrer les modifications</button><button type="button" class="btn btn-ghost" id="sf-draft">Dépublier</button>`
+           : `<button type="button" class="btn btn-ghost" id="sf-draft">Enregistrer en brouillon</button><button type="button" class="btn btn-primary" id="sf-pub">Publier</button>`)
+    + (bqCur ? `<button type="button" class="btn btn-danger" id="sf-del">Supprimer</button>` : '');
+  $('#sf-prev').onclick = bqPreview;
+  $('#sf-pub').onclick = () => saveShop(true);
+  $('#sf-draft').onclick = () => saveShop(false);
+  if($('#sf-del')) $('#sf-del').onclick = bqDelete;
+}
+function bqToggleBlocks(){ $('#sf-addr-b').classList.toggle('hidden', !$('#sf-phys').checked); $('#sf-zone-b').classList.toggle('hidden', !$('#sf-online').checked); }
+['sf-phys','sf-online'].forEach(id => $('#'+id).addEventListener('change', bqToggleBlocks));
+$('#bq-form').addEventListener('input', () => { bqDirty = true; });
+$('#bq-form').addEventListener('change', () => { bqDirty = true; });
+$('#bq-form').addEventListener('submit', e => e.preventDefault());
+$('#sf-back').onclick = () => {
+  const go = () => { bqDirty = false; $('#bq-form').classList.add('hidden'); $('#bq-listv').classList.remove('hidden'); renderShopList(); window.scrollTo(0,0); };
+  if(!bqDirty) return go();
+  const d = $('#confirm'); $('#c-title').textContent = 'Quitter sans enregistrer ?'; $('#c-text').textContent = 'Les changements faits depuis le dernier enregistrement seront perdus.'; $('#c-yes').textContent = 'Quitter';
+  $('#c-no').onclick = () => d.close(); $('#c-yes').onclick = () => { d.close(); go(); }; d.showModal();
+};
+
+/* --- images : réduites et compressées avant l'envoi (plan gratuit de Supabase) --- */
+async function bqCompress(file, maxSide, maxBytes){
+  const img = await new Promise((ok,ko)=>{ const i=new Image(); i.onload=()=>ok(i); i.onerror=ko; i.src=URL.createObjectURL(file); });
+  const scale = Math.min(1, maxSide/Math.max(img.naturalWidth, img.naturalHeight));
+  const c = document.createElement('canvas'); c.width=Math.max(1,Math.round(img.naturalWidth*scale)); c.height=Math.max(1,Math.round(img.naturalHeight*scale));
+  const g = c.getContext('2d'); g.fillStyle='#fff'; g.fillRect(0,0,c.width,c.height); g.drawImage(img,0,0,c.width,c.height); URL.revokeObjectURL(img.src);
+  const toBlob = (type,q) => new Promise(r=>c.toBlob(r,type,q));
+  let type='image/webp', q=.85, blob=await toBlob(type,q);
+  if(!blob || blob.type!=='image/webp'){ type='image/jpeg'; blob=await toBlob(type,q); }
+  while(blob && blob.size>maxBytes && q>.4){ q-=.1; blob=await toBlob(type,q); }
+  if(!blob || blob.size>500000) throw new Error('compress');
+  return blob;
+}
+const BQ_SIZES = { logo:[600,200000], main:[1600,450000], pics:[1400,400000] };
+function bqPicker(kind, onBlob){
+  const inp = document.createElement('input'); inp.type='file'; inp.accept='image/*'; inp.className='sf-file';
+  inp.onchange = async () => { const f = inp.files && inp.files[0]; inp.remove(); if(!f) return;
+    try{ const blob = await bqCompress(f, BQ_SIZES[kind][0], BQ_SIZES[kind][1]); onBlob({blob, url:URL.createObjectURL(blob)}); bqDirty = true; bqRenderImgs(); }
+    catch(e){ console.error(e); toast('Cette image n\'a pas pu être lue. Essayez une photo JPEG ou PNG.'); } };
+  document.body.appendChild(inp); inp.click();
+}
+function bqRenderImgs(){
+  const one = (box, key, round, label) => { const it = bqImgs[key];
+    box.innerHTML = `<span class="sf-thumb${round?' round':''}">${it?`<img src="${esc(bqSrc(it))}" alt="">`:'Aucune'}</span><button type="button" class="btn btn-soft" data-pick>${it?'Changer':'Choisir une image'}</button>${it?'<button type="button" class="linkbtn" data-rm>Retirer</button>':''}`;
+    box.querySelector('[data-pick]').onclick = () => bqPicker(key, v => { bqImgs[key] = v; });
+    if(box.querySelector('[data-rm]')) box.querySelector('[data-rm]').onclick = () => { bqImgs[key] = null; bqDirty = true; bqRenderImgs(); };
+  };
+  one($('#sf-logo-box'), 'logo', true); one($('#sf-main-box'), 'main', false);
+  const pics = bqImgs.pics;
+  $('#sf-pics').innerHTML = pics.map((p,i)=>`<span class="sf-pic"><span class="sf-thumb"><img src="${esc(bqSrc(p))}" alt="Photo ${i+1}"></span><button type="button" data-rmpic="${i}" aria-label="Retirer la photo ${i+1}">×</button></span>`).join('')
+    + (pics.length < 3 ? `<button type="button" class="sf-thumb sf-addpic" id="sf-addpic">+ Ajouter<br>une photo</button>` : '');
+  $('#sf-pics').querySelectorAll('[data-rmpic]').forEach(b => b.onclick = () => { bqImgs.pics.splice(+b.dataset.rmpic,1); bqDirty = true; bqRenderImgs(); });
+  if($('#sf-addpic')) $('#sf-addpic').onclick = () => bqPicker('pics', v => { if(bqImgs.pics.length < 3) bqImgs.pics.push(v); });
+}
+
+/* --- lecture et vérification --- */
+function bqUrl(v){ v = v.trim(); if(!v) return null; if(!/^https?:\/\//i.test(v)) v = 'https://' + v.replace(/^\/+/,''); return v; }
+function bqValues(){
+  const v = id => $('#'+id).value.trim() || null, phys = $('#sf-phys').checked, online = $('#sf-online').checked;
+  return { nom: $('#sf-nom').value.trim(), slogan: v('sf-slogan'), physique: phys, en_ligne: online, chien: $('#sf-dog').checked, chat: $('#sf-cat').checked,
+    adresse_rue: phys ? v('sf-rue') : null, code_postal: phys ? ($('#sf-cp').value.replace(/\s/g,'') || null) : null, ville: phys ? v('sf-ville') : null, pays: phys ? $('#sf-pays').value : null,
+    zone_livraison: online ? v('sf-zone') : null, instagram: bqUrl($('#sf-ig').value), facebook: bqUrl($('#sf-fb').value), site_web: bqUrl($('#sf-web').value), telephone: v('sf-tel'),
+    mot_boutique: v('sf-mot'), marque_maison_nom: v('sf-mmn'), marque_maison_texte: v('sf-mmt'), pourquoi_swouf: v('sf-pq'),
+    categories: [...$('#sf-cats').querySelectorAll('input:checked')].map(i=>i.value) };
+}
+function bqClearErrs(){ $('#sf-errs').classList.add('hidden'); $('#bq-form').querySelectorAll('[aria-invalid]').forEach(e=>e.removeAttribute('aria-invalid')); $('#bq-form').querySelectorAll('.sf-checks.inv').forEach(e=>e.classList.remove('inv')); }
+function bqValidate(v){
+  const errs = [], bad = (id, msg) => { errs.push(msg); const el = $('#'+id); if(el.classList.contains('sf-checks')) el.classList.add('inv'); else el.setAttribute('aria-invalid','true'); };
+  const okUrl = u => { try{ const x = new URL(u); return /^https?:$/.test(x.protocol) && x.hostname.includes('.') && !/\s/.test(u); }catch(e){ return false; } };
+  if(!v.nom) bad('sf-nom', 'Indiquez le nom de la boutique.');
+  if(!v.physique && !v.en_ligne) bad('sf-type', 'Cochez au moins « Physique » ou « En ligne ».');
+  if(!v.chien && !v.chat) bad('sf-animal', 'Cochez au moins « Chien » ou « Chat ».');
+  if(v.physique){
+    if(!v.adresse_rue) bad('sf-rue', 'Indiquez la rue et le numéro du magasin.');
+    const len = v.pays === 'FR' ? 5 : 4;
+    if(!v.code_postal || !new RegExp('^\\d{'+len+'}$').test(v.code_postal)) bad('sf-cp', v.pays === 'FR' ? 'Code postal : 5 chiffres pour la France.' : 'Code postal : 4 chiffres pour la Belgique.');
+    if(!v.ville) bad('sf-ville', 'Indiquez la ville du magasin.');
+  }
+  if(v.en_ligne && !v.zone_livraison) bad('sf-zone', 'Indiquez la zone de livraison (ex. « Livraison en Belgique et en France »).');
+  [['instagram','sf-ig','Instagram'],['facebook','sf-fb','Facebook'],['site_web','sf-web','site web']].forEach(([k,id,l]) => { if(v[k] && !okUrl(v[k])) bad(id, `Le lien ${l} n'est pas valide (ex. https://…).`); });
+  if(v.telephone && !/^[+0-9 ./()-]{6,25}$/.test(v.telephone)) bad('sf-tel', 'Le numéro de téléphone n\'est pas valide (chiffres, espaces, + . / - uniquement).');
+  return errs;
+}
+function bqShowErrs(list, title){
+  const box = $('#sf-errs'); box.innerHTML = `<strong>${esc(title || 'Il manque quelque chose :')}</strong>${list.length?`<ul>${list.map(e=>`<li>${esc(e)}</li>`).join('')}</ul>`:''}`;
+  box.classList.remove('hidden');
+  const first = $('#bq-form').querySelector('[aria-invalid=true], .sf-checks.inv');
+  (first || box).scrollIntoView({block:'center', behavior:'smooth'}); if(first && first.focus) first.focus({preventScroll:true});
+}
+
+/* --- enregistrer (brouillon ou publiée) --- */
+async function saveShop(publish){
+  if(bqBusy) return; bqClearErrs();
+  const v = bqValues(), errs = bqValidate(v); if(errs.length) return bqShowErrs(errs);
+  bqBusy = true; $('#sf-bar').querySelectorAll('button').forEach(b => b.disabled = true);
+  try{
+    const id = bqCur ? bqCur.id : crypto.randomUUID();
+    const up = async (it, kind) => { if(!it) return null; if(it.path) return it.path;
+      const path = `${id}/${kind}-${Date.now().toString(36)}${Math.random().toString(36).slice(2,6)}.${it.blob.type==='image/webp'?'webp':'jpg'}`;
+      const { error } = await sb.storage.from('boutiques').upload(path, it.blob, {contentType: it.blob.type, upsert:false, cacheControl:'31536000'});
+      if(error) throw error; it.path = path; return path; };
+    v.logo = await up(bqImgs.logo, 'logo'); v.photo_principale = await up(bqImgs.main, 'photo');
+    v.photos_lieu = []; for(const p of bqImgs.pics){ v.photos_lieu.push(await up(p, 'lieu')); }
+    v.publiee = !!publish;
+    const res = bqCur ? await sb.from('boutiques').update(v).eq('id', id).select().single()
+                      : await sb.from('boutiques').insert(Object.assign({id}, v)).select().single();
+    if(res.error) throw res.error;
+    const keep = new Set([v.logo, v.photo_principale].concat(v.photos_lieu).filter(Boolean));
+    const old = bqCur ? [bqCur.logo, bqCur.photo_principale].concat(bqCur.photos_lieu||[]).filter(p => p && !keep.has(p)) : [];
+    if(old.length) sb.storage.from('boutiques').remove(old).catch(()=>{});
+    const wasPub = bqCur && bqCur.publiee;
+    bqCur = res.data; bqDirty = false;
+    const i = bqRows.findIndex(r => r.id === bqCur.id); if(i >= 0) bqRows[i] = bqCur; else bqRows.unshift(bqCur);
+    bqRenderHead();
+    toast(publish ? (wasPub ? 'Modifications publiées dans l\'app.' : 'Boutique publiée : elle apparaît dans l\'app.') : (wasPub ? 'Boutique dépubliée : elle n\'est plus visible dans l\'app.' : 'Brouillon enregistré.'));
+  }catch(e){ console.error(e); bqShowErrs([], 'L\'enregistrement n\'a pas abouti. Vérifiez la connexion et réessayez.'); }
+  finally{ bqBusy = false; $('#sf-bar').querySelectorAll('button').forEach(b => b.disabled = false); }
+}
+function bqDelete(){
+  if(!bqCur) return; const cur = bqCur;
+  askConfirm(`Supprimer « ${cur.nom} » ?`, 'Elle disparaîtra de l\'app et ses photos seront effacées. Cette action est définitive.', 'Supprimer', async () => {
+    const { error } = await sb.from('boutiques').delete().eq('id', cur.id); if(error) throw error;
+    try{ const { data } = await sb.storage.from('boutiques').list(cur.id, {limit:100}); const paths = (data||[]).map(f => cur.id + '/' + f.name); if(paths.length) await sb.storage.from('boutiques').remove(paths); }catch(e){}
+    bqRows = bqRows.filter(r => r.id !== cur.id); bqCur = null; bqDirty = false;
+    $('#bq-form').classList.add('hidden'); $('#bq-listv').classList.remove('hidden'); renderShopList(); window.scrollTo(0,0);
+  });
+}
+
+/* --- aperçu : la vraie fiche de l'app, dans un cadre, avec ce qui est dans le formulaire (même non enregistré) --- */
+window.bqPreviewData = () => { const v = bqValues(); return Object.assign(v, { id: bqCur ? bqCur.id : 'apercu', logo: bqSrc(bqImgs.logo) || null, photo_principale: bqSrc(bqImgs.main) || null, photos_lieu: bqImgs.pics.map(bqSrc) }); };
+function bqPreview(){ const d = $('#bqPrevDlg'); $('#bq-frame').src = '../?apercu=boutique&t=' + Date.now(); d.showModal(); }
+$('#bq-prev-close').onclick = () => { $('#bqPrevDlg').close(); $('#bq-frame').src = 'about:blank'; };
 
 /* Sauvegarde : un fichier JSON téléchargé sur votre appareil */
 $('#export').onclick = async () => {
