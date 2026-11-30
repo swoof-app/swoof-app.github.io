@@ -350,7 +350,7 @@ body.has-nav .toast{bottom:calc(92px + env(safe-area-inset-bottom,0px))}
 
 .h-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .h-tile{background:#fff;border:2px solid var(--line);border-radius:18px;padding:12px;display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;font:inherit;color:var(--ink);min-height:104px}
-.h-tile .h-ic{font-size:22px;line-height:1}
+.h-tile .h-ic{font-size:22px;line-height:1;width:56px;height:56px;display:block;margin:-2px 0 2px -2px}.h-tile .h-ic img{width:56px;height:56px;display:block}
 .h-tile .h-t{font-weight:800;font-size:16px}
 .h-tile .h-s{font-size:13.5px;color:var(--muted);line-height:1.3}
 .h-tile .h-s strong{color:var(--coral-strong)}
@@ -636,6 +636,8 @@ body.q-multi #btnYes,body.q-multi #btnNo{visibility:hidden}
 .bq-ph{width:84px;height:84px;border-radius:14px;background:var(--coral-soft);flex:none;display:grid;place-items:center;color:var(--coral-strong);overflow:hidden}
 .bq-ph img{width:100%;height:100%;object-fit:cover}
 .bq-ph svg{width:26px;height:26px}
+.bq-ph-logo{background:#fff;border:2px solid var(--line);padding:6px;box-sizing:border-box}.bq-ph-logo img{object-fit:contain}
+.bq-ph-ini{font-family:'Fredoka',sans-serif;font-weight:700;font-size:34px}
 .bq-ci{display:flex;flex-direction:column;gap:4px;min-width:0;padding-top:2px}
 .bq-n{font-family:'Fredoka',sans-serif;font-weight:600;font-size:17px;line-height:1.2}
 .bq-l{font-size:14px;color:var(--muted);line-height:1.3}
@@ -690,6 +692,20 @@ body.q-multi #btnYes,body.q-multi #btnNo{visibility:hidden}
 .bq-charly-ph{display:grid;place-items:center;background:#fff;font-size:24px}
 .bq-pics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .bq-pics img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:14px;background:var(--coral-soft)}
+.bh-item{align-items:flex-start;gap:10px}.bh-check{position:relative;flex:none;width:28px;height:28px;margin-top:1px;cursor:pointer}.bh-check input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.bh-check span{display:block;width:28px;height:28px;border-radius:9px;border:2px solid var(--line);background:#fff;box-sizing:border-box}.bh-check input:checked+span{background:var(--coral);border-color:var(--coral)}
+.bh-check input:checked+span::after{content:'';display:block;width:8px;height:14px;border:solid #fff;border-width:0 3px 3px 0;transform:translate(8px,3px) rotate(45deg)}.bh-check input:focus-visible+span{outline:3px solid var(--coral);outline-offset:2px}
+.bh-done .txt strong{text-decoration:line-through;color:var(--muted)}.bh-ok{color:#2F7A45!important;font-weight:700}.bh-ed{padding:4px 8px;min-height:0}.bh-add{margin:4px 0 6px}
+.bp-find{text-decoration:none;color:inherit}
+.vt-namebtn{margin-top:8px;width:100%;font:inherit;text-align:left;cursor:pointer}#vt-namebox{margin-top:10px;display:flex;flex-direction:column;gap:6px}#vt-namebox.hidden{display:none}
+#vt-name{width:100%;box-sizing:border-box;min-height:48px;border-radius:14px;border:2px solid var(--line);background:var(--card);padding:0 14px;font:inherit;font-size:17px;font-weight:600;color:var(--ink)}#vt-name:focus{outline:none;border-color:var(--coral)}
+.pf>summary{list-style:none;cursor:pointer}.pf>summary::-webkit-details-marker{display:none}.pf[open]>summary svg{transform:rotate(90deg)}
+.pf-body{background:var(--card);border:2px solid var(--line);border-top:0;border-radius:0 0 18px 18px;margin-top:-12px;padding:20px 16px 12px}.pf-go{display:block;text-align:center;text-decoration:none;margin-top:4px}
+.em-or{display:flex;align-items:center;gap:10px;color:var(--muted);font-weight:700;font-size:14px;margin:4px 0}.em-or::before,.em-or::after{content:'';flex:1;height:2px;background:var(--line)}
+.em-form{display:flex;flex-direction:column;gap:8px}.em-t{margin:0;font-family:'Fredoka',sans-serif;font-weight:600;font-size:18px}.em-ok{margin:0;background:#DDF0E0;color:#2F7A45;border-radius:12px;padding:10px 12px;font-weight:700;font-size:14.5px;line-height:1.4}
+.lost-alert{opacity:1;border-style:solid}.la-check{cursor:pointer;align-items:flex-start}.la-check input{margin:4px 0 0;width:22px;height:22px;flex:none;accent-color:var(--coral)}.lost-alert .la-go{margin-top:10px;width:100%}.lost-alert:has(.la-go){flex-wrap:wrap}.la-sent{background:#DDF0E0!important;border-color:#2F7A45!important}.la-sent strong{color:#2F7A45}
+.save-nudge{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;background:var(--coral-soft);border:2px solid var(--coral);border-radius:20px;padding:14px 16px}
+.save-nudge .sn-ic{font-size:26px;line-height:1}.save-nudge .sn-t{flex:1 1 200px;min-width:0;display:flex;flex-direction:column;gap:3px}.save-nudge strong{font-size:15.5px;line-height:1.3}.save-nudge small{font-size:13.5px;color:var(--muted);line-height:1.4}.save-nudge .sn-go{width:100%;min-height:48px}
 .join-box{border:2px solid var(--coral);background:var(--coral-soft)}.join-box p{margin:6px 0 12px}
 /* Mise à jour 15 */
 .mm-name{font-family:'Fredoka',sans-serif;font-weight:600;font-size:17px;line-height:1.2;flex:1;min-width:0;text-align:left}.mm-pct{flex:none}.mm-img{margin-right:0}
@@ -841,7 +857,16 @@ body.q-multi #btnYes,body.q-multi #btnNo{visibility:hidden}
   <section id="signup" class="screen hidden">
     <div class="topbar-l"><button type="button" class="back-sq" data-back aria-label="Retour"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><span class="brand"><span class="logo-icon" aria-hidden="true"></span><span class="word">Swouf</span></span></div>
     <h1 class="pg-title" data-i18n="suT"></h1>
-    <div class="g-box" id="gBox"><p class="g-p" data-i18n="gP"></p><button type="button" class="g-btn" data-glogin><svg class="g-logo" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.3-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.3-.4-3.5z"/></svg><span data-i18n="gBtn"></span></button><p class="g-small" data-i18n="gSmall"></p><button type="button" class="linkbtn" id="g-skip" data-i18n="gSkip"></button></div>
+    <div class="g-box" id="gBox"><p class="g-p" data-i18n="gP"></p><button type="button" class="g-btn" data-glogin><svg class="g-logo" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.3-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.3-.4-3.5z"/></svg><span data-i18n="gBtn"></span></button><p class="g-small" data-i18n="gSmall"></p><div class="em-or" aria-hidden="true"><span data-i18n="emOr"></span></div>
+      <form id="emForm" class="em-form" novalidate>
+        <p class="em-t" id="em-t" data-i18n="emTUp"></p>
+        <div class="field"><label class="lbl" for="em-mail" data-i18n="email"></label><input type="email" id="em-mail" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false"></div>
+        <div class="field" id="em-passf"><label class="lbl" for="em-pass" data-i18n="emPass"></label><input type="password" id="em-pass" autocomplete="new-password" minlength="8"><p class="help" id="em-passh" data-i18n="emPassH"></p></div>
+        <p class="err" id="em-err" aria-live="polite"></p><p class="em-ok hidden" id="em-ok" role="status"></p>
+        <button type="submit" class="btn btn-dark" id="em-go" data-i18n="emGoUp"></button>
+        <button type="button" class="linkbtn" id="em-switch" data-i18n="emToIn"></button>
+        <button type="button" class="linkbtn hidden" id="em-forgot" data-i18n="emForgot"></button>
+      </form></div>
     <p class="g-done hidden" id="gDone"></p>
     <form class="su-form" id="signupForm" novalidate>
       <div class="field"><span class="lbl" data-i18n="lang"></span><div class="seg" role="group" aria-label="Langue"><button type="button" class="lang-btn" data-lang="fr" aria-pressed="true">Français</button><button type="button" class="lang-btn" data-lang="nl" aria-pressed="false">Nederlands</button><button type="button" class="lang-btn" data-lang="en" aria-pressed="false">English</button></div></div>
@@ -862,6 +887,7 @@ body.q-multi #btnYes,body.q-multi #btnNo{visibility:hidden}
   <section id="dash" class="screen hidden with-nav">
     <div class="hero small-hero"><div class="brand" aria-label="Swouf"><span class="logo-icon" aria-hidden="true"></span><span class="word" aria-hidden="true">Swouf</span></div><p class="slogan sm" data-i18n="slogan2"></p></div>
     <h1 class="pg-title" id="d-hello"></h1>
+    <div id="d-save" class="hidden"></div>
     <h2 class="sec-title" id="d-tribe"></h2>
     <div class="dog-row" id="dogRow"></div>
     <div id="dogCard"></div>
@@ -876,6 +902,10 @@ body.q-multi #btnYes,body.q-multi #btnNo{visibility:hidden}
     <button type="button" class="btn btn-dark" id="dogs-add" data-i18n="addPet"></button>
   </section>
 
+  <section id="perdu" class="screen hidden">
+    <div class="topbar-l"><button type="button" class="back-sq" id="pd-back" aria-label="Retour"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><span class="brand"><span class="logo-icon" aria-hidden="true"></span><span class="word">Swouf</span></span></div>
+    <div id="perduBody"></div>
+  </section>
   <section id="lost" class="screen hidden">
     <div class="topbar-l"><button type="button" class="back-sq" data-back aria-label="Retour"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><span class="brand"><span class="logo-icon" aria-hidden="true"></span><span class="word">Swouf</span></span></div>
     <div id="lostBody"></div>
@@ -913,7 +943,7 @@ body.q-multi #btnYes,body.q-multi #btnNo{visibility:hidden}
   <section id="vets" class="screen hidden">
     <div class="topbar-l"><button type="button" class="back-sq" data-back aria-label="Retour"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><span class="brand"><span class="logo-icon" aria-hidden="true"></span><span class="word">Swouf</span></span></div>
     <h1 class="pg-title" data-i18n="vtT"></h1>
-    <form class="vt-search" id="vtForm" novalidate><label class="lbl" for="vt-zip" data-i18n="vtZip"></label><div class="vt-row"><input type="text" id="vt-zip" inputmode="numeric" autocomplete="postal-code"><button class="btn btn-dark" type="submit" data-i18n="vtGo"></button></div><p class="help" data-i18n="vtHelp"></p></form>
+    <form class="vt-search" id="vtForm" novalidate><label class="lbl" for="vt-zip" data-i18n="vtZipNear"></label><div class="vt-row"><input type="text" id="vt-zip" inputmode="numeric" autocomplete="postal-code"><button class="btn btn-dark" type="submit" data-i18n="vtGo"></button></div><p class="help" data-i18n="vtHelp"></p><button type="button" class="d-row vt-namebtn" id="vt-nameopen" aria-expanded="false" aria-controls="vt-namebox"><span class="d-lbl">🔎 <span data-i18n="vtNameQ"></span></span></button><div id="vt-namebox" class="hidden"><label class="lbl" for="vt-name" data-i18n="vtNameL"></label><input type="text" id="vt-name" autocomplete="off" enterkeyhint="search" data-i18n-ph="vtNameEx"></div></form>
     <div id="vtBody"></div>
     <div class="panel vt-miss" id="vtMiss"><h2 class="idea-t">🩺 <span data-i18n="vmT"></span></h2><p class="idea-p" data-i18n="vmP"></p><button type="button" class="btn btn-soft" id="vm-open" data-i18n="vmOpen"></button><form id="vmForm" class="su-form hidden" novalidate><div class="field"><label class="lbl" for="vm-name" data-i18n="vmName"></label><input type="text" id="vm-name" ></div><div class="field"><label class="lbl" for="vm-addr" data-i18n="vmAddr"></label><input type="text" id="vm-addr" autocomplete="off"></div><div class="row2"><div class="field"><label class="lbl" for="vm-zip" data-i18n="vmZip"></label><input type="text" id="vm-zip" inputmode="numeric" maxlength="5"></div><div class="field"><label class="lbl" for="vm-town" data-i18n="vmTown"></label><input type="text" id="vm-town" ></div></div><div class="field"><label class="lbl" for="vm-tel" data-i18n="vmTel"></label><input type="text" id="vm-tel" inputmode="tel"></div><div class="field"><label class="lbl" for="vm-web" data-i18n="vmWeb"></label><input type="text" id="vm-web" inputmode="url" autocapitalize="off"></div><p class="err" id="vm-err"></p><button type="submit" class="btn btn-dark" data-i18n="vmGo"></button><p class="help" data-i18n="vmHelp"></p></form></div>
   </section>
@@ -2182,7 +2212,7 @@ const store = {
   del(k){ try{ localStorage.removeItem(k); }catch(e){} }
 };
 function toast(t, undoFn){ const el=$('#toast'); $('#toast-text').textContent=t; const u=$('#toast-undo'); u.classList.toggle('hidden',!undoFn); u.textContent=T('undo'); u.onclick=()=>{ el.classList.remove('show'); if(undoFn) undoFn(); }; el.classList.add('show'); clearTimeout(toast.t); toast.t=setTimeout(()=>el.classList.remove('show'), undoFn?5000:2400); }
-const SCREENS=['shops','shop','assos','welcome','tuto','quiz','where','results','history','signup','dash','dogs','dogform','dogpage','hsec','vets','ebooks','me','refpage','lost','community'];
+const SCREENS=['perdu','shops','shop','assos','welcome','tuto','quiz','where','results','history','signup','dash','dogs','dogform','dogpage','hsec','vets','ebooks','me','refpage','lost','community'];
 let curScreen='welcome', prevScreen='welcome';
 /* Communauté : CACHÉE pour l'instant (pas supprimée). Mettre true pour l'ouvrir à tous. Le compte administrateur la voit toujours, pour tester. */
 const COMMUNITY_OPEN=false;
@@ -2269,6 +2299,19 @@ function vetWhoField(ev){ const ref=((H(dogs[selDog]).vetPro||{}).name||'').trim
    <button type="button" class="vw-opt" data-vw="ref" aria-pressed="${!other}"><span class="vw-dot"></span><span>🩺 <strong>${esc(ref)}</strong><small>${T('vpMine')}</small></span></button>
    <button type="button" class="vw-opt" data-vw="other" aria-pressed="${other}"><span class="vw-dot"></span><span>${T('vetOther')}</span></button></div>
    <div id="hf-whoother" class="${other?'':'hidden'}" style="margin-top:8px"><label class="lbl" for="hf-who">${T('vetOtherName')}</label><input type="text" id="hf-who" value="${esc(other?who:'')}" placeholder="${T('vetOtherEx')}"></div></div>`; }
+/* même choix pour le toiletteur et le comportementaliste */
+const PRO_WHO={groom:{pro:'groomPro',lbl:'grWho',q:'gpWhoQ',mine:'gpMine',other:'gpOther',name:'gpOtherName',ex:'gpOtherEx'},behav:{pro:'behavPro',lbl:'bhWho',q:'bpWhoQ',mine:'bpMine',other:'bpOther',name:'bpOtherName',ex:'bpOtherEx'}};
+function proWhoField(ev,kind){ const c=PRO_WHO[kind], ref=((H(dogs[selDog])[c.pro]||{}).name||'').trim(), who=(ev&&ev.who)||'';
+  if(!ref) return `<div class="field"><label class="lbl" for="hf-who">${T(c.lbl)}</label><input type="text" id="hf-who" value="${esc(who)}"></div>`;
+  const other=!!who&&who!==ref;
+  setTimeout(()=>{ const bs=document.querySelectorAll('#hf-whopick .vw-opt'); bs.forEach(b=>b.onclick=()=>{ bs.forEach(x=>x.setAttribute('aria-pressed',x===b)); const o=b.dataset.vw==='other'; $('#hf-whoother').classList.toggle('hidden',!o); if(o) $('#hf-who').focus(); }); },0);
+  return `<div class="field"><span class="lbl">${T(c.q)}</span><div class="vw-pick" id="hf-whopick" role="group" aria-label="${T(c.q)}">
+   <button type="button" class="vw-opt" data-vw="ref" aria-pressed="${!other}"><span class="vw-dot"></span><span><strong>${esc(ref)}</strong><small>${T(c.mine)}</small></span></button>
+   <button type="button" class="vw-opt" data-vw="other" aria-pressed="${other}"><span class="vw-dot"></span><span>${T(c.other)}</span></button></div>
+   <div id="hf-whoother" class="${other?'':'hidden'}" style="margin-top:8px"><label class="lbl" for="hf-who">${T(c.name)}</label><input type="text" id="hf-who" value="${esc(other?who:'')}" placeholder="${T(c.ex)}"></div></div>`; }
+function proWhoValue(kind){ const pick=document.querySelector('#hf-whopick .vw-opt[aria-pressed="true"]');
+  if(pick&&pick.dataset.vw==='ref') return ((H(dogs[selDog])[PRO_WHO[kind].pro]||{}).name||'').trim();
+  return (($('#hf-who')||{}).value||'').trim(); }
 function vetWhoValue(){ const pick=document.querySelector('#hf-whopick .vw-opt[aria-pressed="true"]');
   if(pick&&pick.dataset.vw==='ref') return ((H(dogs[selDog]).vetPro||{}).name||'').trim();
   return (($('#hf-who')||{}).value||'').trim(); }
@@ -2342,6 +2385,61 @@ Object.assign(I18N.nl,{"mf_4d": "4 keer per dag", "mf_5d": "5 keer per dag", "mf
 Object.assign(I18N.fr,{"bqT": "Boutique", "bqIntro": "Des adresses choisies avec soin, en magasin ou en ligne.", "bqQ": "Qu'est-ce que tu cherches ?", "bqZip": "Code postal", "bqShopL": "Boutique", "bqForL": "Pour", "bqPhys": "Physique", "bqOnline": "En ligne", "bqDog": "Chien", "bqCat": "Chat", "bqNear": "Près de chez toi", "bqN1": "{n} boutique", "bqNn": "{n} boutiques", "bqNone": "Aucune boutique ne correspond pour l'instant.", "bqWhyT": "Pourquoi ces adresses ?", "bqWhyP": "Chaque partenaire suit la charte Swouf : commerces de proximité, petits créateurs et marques transparentes. Pas de dropshipping, pas de vente d'animaux.", "bqSrc": "Distances calculées d'après le code postal (données GeoNames, CC BY 4.0).", "bqLoading": "Chargement des boutiques…", "bqErr": "Impossible de charger les boutiques. Vérifie ta connexion internet et réessaie.", "bqRetry": "Réessayer", "bqBadgePhys": "Magasin physique", "bqPartner": "Partenaire Swouf", "bqRoute": "Itinéraire", "bqOnlineShop": "Boutique en ligne", "bqWeb": "Site web", "bqCall": "Appeler", "bqWord": "Le mot de la boutique", "bqBrand": "La marque maison", "bqFind": "On y trouve", "bqChosen": "Pourquoi Swouf l'a choisie", "bqPics": "En images", "bqBE": "Belgique", "bqFR": "France", "bqc_alimentation": "Alimentation", "bqc_friandises": "Friandises", "bqc_accessoires": "Accessoires", "bqc_couchage": "Couchage", "bqc_jouets": "Jouets", "bqc_hygiene": "Hygiène et soins", "bqc_vetements": "Vêtements", "bqc_voyage": "Voyage et transport", "bqc_fait_main": "Fait main"});
 Object.assign(I18N.en,{"bqT": "Shop", "bqIntro": "Carefully chosen places, in store or online.", "bqQ": "What are you looking for?", "bqZip": "Postcode", "bqShopL": "Shop", "bqForL": "For", "bqPhys": "In store", "bqOnline": "Online", "bqDog": "Dog", "bqCat": "Cat", "bqNear": "Near you", "bqN1": "{n} shop", "bqNn": "{n} shops", "bqNone": "No shop matches for now.", "bqWhyT": "Why these places?", "bqWhyP": "Every partner follows the Swouf charter: local shops, small makers and transparent brands. No dropshipping, no selling of animals.", "bqSrc": "Distances based on the postcode (GeoNames data, CC BY 4.0).", "bqLoading": "Loading shops…", "bqErr": "Couldn't load the shops. Check your internet connection and try again.", "bqRetry": "Try again", "bqBadgePhys": "Physical store", "bqPartner": "Swouf partner", "bqRoute": "Directions", "bqOnlineShop": "Online shop", "bqWeb": "Website", "bqCall": "Call", "bqWord": "A word from the shop", "bqBrand": "The house brand", "bqFind": "What you'll find", "bqChosen": "Why Swouf chose it", "bqPics": "In pictures", "bqBE": "Belgium", "bqFR": "France", "bqc_alimentation": "Food", "bqc_friandises": "Treats", "bqc_accessoires": "Accessories", "bqc_couchage": "Beds", "bqc_jouets": "Toys", "bqc_hygiene": "Grooming and care", "bqc_vetements": "Clothing", "bqc_voyage": "Travel and transport", "bqc_fait_main": "Handmade"});
 Object.assign(I18N.nl,{"bqT": "Winkel", "bqIntro": "Met zorg gekozen adressen, in de winkel of online.", "bqQ": "Wat zoek je?", "bqZip": "Postcode", "bqShopL": "Winkel", "bqForL": "Voor", "bqPhys": "Fysiek", "bqOnline": "Online", "bqDog": "Hond", "bqCat": "Kat", "bqNear": "Bij jou in de buurt", "bqN1": "{n} winkel", "bqNn": "{n} winkels", "bqNone": "Nog geen winkel die overeenkomt.", "bqWhyT": "Waarom deze adressen?", "bqWhyP": "Elke partner volgt het Swouf-charter: buurtwinkels, kleine makers en transparante merken. Geen dropshipping, geen verkoop van dieren.", "bqSrc": "Afstanden berekend op basis van de postcode (GeoNames-gegevens, CC BY 4.0).", "bqLoading": "Winkels laden…", "bqErr": "De winkels konden niet geladen worden. Controleer je internetverbinding en probeer opnieuw.", "bqRetry": "Opnieuw proberen", "bqBadgePhys": "Fysieke winkel", "bqPartner": "Swouf-partner", "bqRoute": "Route", "bqOnlineShop": "Webwinkel", "bqWeb": "Website", "bqCall": "Bellen", "bqWord": "Een woordje van de winkel", "bqBrand": "Het huismerk", "bqFind": "Je vindt er", "bqChosen": "Waarom Swouf deze winkel koos", "bqPics": "In beeld", "bqBE": "België", "bqFR": "Frankrijk", "bqc_alimentation": "Voeding", "bqc_friandises": "Snoepjes", "bqc_accessoires": "Accessoires", "bqc_couchage": "Slapen", "bqc_jouets": "Speelgoed", "bqc_hygiene": "Verzorging en hygiëne", "bqc_vetements": "Kleding", "bqc_voyage": "Reizen en vervoer", "bqc_fait_main": "Handgemaakt"});
+/* ---- comportementaliste : rendez-vous, objectifs, tâches, documents ---- */
+/* trouver un comportementaliste : recherche sur la carte autour de toi (Apple Plans sur iPhone, Google Maps ailleurs) */
+function behavFind(){ return proFind('bp'); }
+function proFind(p){ const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1), q=T(p+(isCat(dogs[selDog])?'SearchCat':'SearchDog'));
+  const w=profile||quizInfo||{}, zip=w.zip||'';
+  setTimeout(()=>{ const f=$('#pf-'+p); if(!f) return; const go=()=>{ const nm=$('#pf-'+p+'-n').value.trim(), cp=$('#pf-'+p+'-z').value.trim(), qq=[nm,q,cp].filter(Boolean).join(' ');
+      $('#pf-'+p+'-go').href=ios?'https://maps.apple.com/?q='+encodeURIComponent(qq):'https://www.google.com/maps/search/'+encodeURIComponent(qq); };
+    f.querySelectorAll('input').forEach(i=>i.oninput=go); go(); },0);
+  return `<details class="pf op-find" id="pf-${p}"><summary class="d-row"><span class="d-lbl">🔎 ${T(p+'Find')}</span>${ICON_CHEV}</summary><div class="pf-body">
+   <div class="field"><label class="lbl" for="pf-${p}-z">${T('pfZip')}</label><input type="text" id="pf-${p}-z" value="${esc(zip)}" autocomplete="postal-code"></div>
+   <div class="field"><label class="lbl" for="pf-${p}-n">${T(p+'NameQ')}</label><input type="text" id="pf-${p}-n" autocomplete="off" placeholder="${T(p+'NameEx')}"></div>
+   <a class="btn btn-dark pf-go" id="pf-${p}-go" href="#" target="_blank" rel="noopener">📍 ${T('pfGo')}</a><p class="help">${T('pfHelp')}</p></div></details>`; }
+function behavPage(h){ const t=todayISO(), up=h.behav.map((v,i)=>({v,i})).filter(o=>o.v.date>=t).sort((a,b)=>a.v.date.localeCompare(b.v.date)), past=h.behav.map((v,i)=>({v,i})).filter(o=>o.v.date<t).sort((a,b)=>b.v.date.localeCompare(a.v.date));
+  const row=({v,i},open)=>`<li class="hs-item"><details class="txt" ${open?'open':''}><summary><strong>${fmtD(v.date)}${v.time?' · '+esc(v.time):''}</strong>${v.who?' · '+esc(v.who):''}</summary>${v.what?`<p class="vd"><b>${T('bhWhatS')}</b> ${esc(v.what)}</p>`:''}${v.note?`<p class="vd"><b>${T('vetNoteS')}</b> ${esc(v.note)}</p>`:''}${!v.what&&!v.note?`<p class="vd">${T('noDetail')}</p>`:''}<div class="vet-act"><button type="button" class="hs-add" data-edit-behav="${i}">✏️ ${T('edit')}</button><button type="button" class="hs-add del" data-del-item="behav:${i}">🗑️ ${T('delAction')}</button></div></details></li>`;
+  const todo=(kk,arr)=>{ const l=arr.map((o,i)=>({o,i})).sort((a,b)=>(a.o.done-b.o.done)); return l.length?`<ul class="hs-list bh-list">${l.map(({o,i})=>`<li class="hs-item bh-item${o.done?' bh-done':''}"><label class="bh-check"><input type="checkbox" data-bh-done="${kk}:${i}" ${o.done?'checked':''} aria-label="${T(kk==='bgoal'?'bgDone':'btDone')}"><span aria-hidden="true"></span></label><span class="txt"><strong>${esc(o.text)}</strong>${o.when?`<small>🕒 ${esc(o.when)}</small>`:''}${o.note?`<small>${esc(o.note)}</small>`:''}${o.done&&o.doneOn?`<small class="bh-ok">✓ ${T(kk==='bgoal'?'bgReached':'btDoneOn')} ${fmtD(o.doneOn)}</small>`:''}</span><button type="button" class="hs-add bh-ed" data-edit-bh="${kk}:${i}" aria-label="${T('edit')}">✏️</button><button type="button" class="hs-del" data-del-item="${kk}:${i}" aria-label="${T('delAction')}">×</button></li>`).join('')}</ul>`:`<p class="hs-empty">${T(kk==='bgoal'?'bgNone':'btNone')}</p>`; };
+  return osteoPro(h,'behav')+behavFind()+`<p class="hs-tip">${T('bhTip')}</p><h3 class="sec-title">${T('vetNext')}</h3>${up.length?`<ul class="hs-list">${up.map(o=>row(o,false)).join('')}</ul>`:`<p class="hs-empty">${T('bhNone')}</p>`}`
+   +`<h3 class="sec-title">🎯 ${T('bgT')}</h3>${todo('bgoal',h.bgoal)}<button type="button" class="hs-add bh-add" data-add="bgoal">+ ${T('addLine_bgoal')}</button>`
+   +`<h3 class="sec-title">✅ ${T('btT')}</h3>${todo('btask',h.btask)}<button type="button" class="hs-add bh-add" data-add="btask">+ ${T('addLine_btask')}</button>`
+   +`<h3 class="sec-title">${T('vetPast')}</h3>${past.length?`<ul class="hs-list">${past.map((o,n)=>row(o,n===0)).join('')}</ul>`:`<p class="hs-empty">${T('hEmpty')}</p>`}`
+   +`<div class="vet-docs"><h3 class="sec-title">📎 ${T('bhDocsT')}</h3>${docsBlock(h.behavDocs,'bhDocHelp')}</div>`; }
+function bindBehav(h){ const q=s=>document.querySelectorAll('#hsecBody '+s);
+  q('[data-edit-behav]').forEach(b=>b.onclick=()=>openHForm('behav',+b.dataset.editBehav));
+  q('[data-edit-bh]').forEach(b=>b.onclick=()=>{ const [kk,i]=b.dataset.editBh.split(':'); openHForm(kk,+i); });
+  q('[data-bh-done]').forEach(c=>c.onchange=()=>{ const [kk,i]=c.dataset.bhDone.split(':'), o=h[kk][+i]; if(!o) return; o.done=c.checked; if(c.checked) o.doneOn=todayISO(); else delete o.doneOn; saveDogs(); renderSec(); if(c.checked) toast(T(kk==='bgoal'?'bgBravo':'btBravo')); });
+  bindDocs(h.behavDocs); q('[data-add-pro]').forEach(b=>b.onclick=()=>openHForm('behavpro')); }
+Object.assign(I18N.fr,{"hBehav": "Comportementaliste", "addLine_behav": "Ajouter un rendez-vous", "bhEdit": "Modifier le rendez-vous", "bhAppt": "Rendez-vous chez le comportementaliste", "bhWho": "Comportementaliste (facultatif)", "bhWhat": "Ce que vous avez travaillé", "bhWhatS": "Travaillé :", "bhNone": "Aucun rendez-vous prévu.", "bhTip": "Note ici tes séances, les objectifs fixés avec le comportementaliste et les exercices à faire à la maison. Tu recevras un rappel 2 jours avant chaque rendez-vous, et le jour même.", "bgT": "Objectifs", "addLine_bgoal": "Ajouter un objectif", "bgEdit": "Modifier l'objectif", "bgWhat": "Objectif", "bgEx": "Ex. marcher en laisse sans tirer", "bgNone": "Aucun objectif pour l'instant.", "bgDone": "Objectif atteint", "bgReached": "Atteint le", "bgBravo": "Bravo, objectif atteint ! 🎉", "btT": "Tâches à faire", "addLine_btask": "Ajouter une tâche", "btEdit": "Modifier la tâche", "btWhat": "Tâche ou exercice", "btEx": "Ex. exercice du « assis-reste »", "btWhen": "Quand ? (facultatif)", "btWhenEx": "Ex. 2 fois par jour, 5 minutes", "btNone": "Aucune tâche pour l'instant.", "btDone": "Tâche faite", "btDoneOn": "Faite le", "btBravo": "Tâche cochée ✓", "bNote": "Remarque (facultatif)", "bhTasksLeft": "{n} tâche(s) à faire", "bhDocsT": "Documents du comportementaliste", "bhDocHelp": "Ex. compte rendu de séance, plan d'exercices. Pour l'instant, garde-les légers : ils sont enregistrés dans ton téléphone."});
+Object.assign(I18N.en,{"hBehav": "Behaviourist", "addLine_behav": "Add an appointment", "bhEdit": "Edit the appointment", "bhAppt": "Behaviourist appointment", "bhWho": "Behaviourist (optional)", "bhWhat": "What you worked on", "bhWhatS": "Worked on:", "bhNone": "No appointment planned.", "bhTip": "Keep track of your sessions, the goals set with the behaviourist and the exercises to do at home. You'll get a reminder 2 days before each appointment, and on the day.", "bgT": "Goals", "addLine_bgoal": "Add a goal", "bgEdit": "Edit the goal", "bgWhat": "Goal", "bgEx": "E.g. walk on a loose lead", "bgNone": "No goals yet.", "bgDone": "Goal reached", "bgReached": "Reached on", "bgBravo": "Well done, goal reached! 🎉", "btT": "Tasks to do", "addLine_btask": "Add a task", "btEdit": "Edit the task", "btWhat": "Task or exercise", "btEx": "E.g. 'sit-stay' exercise", "btWhen": "When? (optional)", "btWhenEx": "E.g. twice a day, 5 minutes", "btNone": "No tasks yet.", "btDone": "Task done", "btDoneOn": "Done on", "btBravo": "Task ticked ✓", "bNote": "Note (optional)", "bhTasksLeft": "{n} task(s) to do", "bhDocsT": "Behaviourist documents", "bhDocHelp": "E.g. session report, exercise plan. For now, keep them light: they are saved on your phone."});
+Object.assign(I18N.nl,{"hBehav": "Gedragstherapeut", "addLine_behav": "Een afspraak toevoegen", "bhEdit": "Afspraak wijzigen", "bhAppt": "Afspraak bij de gedragstherapeut", "bhWho": "Gedragstherapeut (optioneel)", "bhWhat": "Waaraan jullie gewerkt hebben", "bhWhatS": "Gewerkt aan:", "bhNone": "Geen afspraak gepland.", "bhTip": "Noteer hier je sessies, de doelen met de gedragstherapeut en de oefeningen voor thuis. Je krijgt een herinnering 2 dagen voor elke afspraak, en op de dag zelf.", "bgT": "Doelen", "addLine_bgoal": "Een doel toevoegen", "bgEdit": "Doel wijzigen", "bgWhat": "Doel", "bgEx": "Bv. aan de lijn lopen zonder trekken", "bgNone": "Nog geen doelen.", "bgDone": "Doel bereikt", "bgReached": "Bereikt op", "bgBravo": "Goed zo, doel bereikt! 🎉", "btT": "Taken", "addLine_btask": "Een taak toevoegen", "btEdit": "Taak wijzigen", "btWhat": "Taak of oefening", "btEx": "Bv. oefening 'zit-blijf'", "btWhen": "Wanneer? (optioneel)", "btWhenEx": "Bv. 2 keer per dag, 5 minuten", "btNone": "Nog geen taken.", "btDone": "Taak gedaan", "btDoneOn": "Gedaan op", "btBravo": "Taak afgevinkt ✓", "bNote": "Opmerking (optioneel)", "bhTasksLeft": "{n} taak/taken te doen", "bhDocsT": "Documenten van de gedragstherapeut", "bhDocHelp": "Bv. verslag van de sessie, oefenplan. Houd ze voorlopig licht: ze worden op je telefoon bewaard."});
+Object.assign(I18N.fr,{"bpMine": "Mon comportementaliste", "bpAdd": "Ajouter mon comportementaliste", "bpName": "Nom du comportementaliste", "bpFind": "Trouver un comportementaliste près de chez toi", "bpSearchDog": "comportementaliste canin", "bpSearchCat": "comportementaliste félin"});
+Object.assign(I18N.en,{"bpMine": "My behaviourist", "bpAdd": "Add my behaviourist", "bpName": "Behaviourist's name", "bpFind": "Find a behaviourist near you", "bpSearchDog": "dog behaviourist", "bpSearchCat": "cat behaviourist"});
+Object.assign(I18N.nl,{"bpMine": "Mijn gedragstherapeut", "bpAdd": "Mijn gedragstherapeut toevoegen", "bpName": "Naam van de gedragstherapeut", "bpFind": "Een gedragstherapeut in je buurt vinden", "bpSearchDog": "gedragstherapeut hond", "bpSearchCat": "gedragstherapeut kat"});
+Object.assign(I18N.fr,{"gpMine": "Mon toiletteur", "gpAdd": "Ajouter mon toiletteur", "gpName": "Nom du toiletteur ou du salon", "gpFind": "Trouver un toiletteur près de chez toi", "gpSearchDog": "toiletteur chien", "gpSearchCat": "toiletteur chat"});
+Object.assign(I18N.en,{"gpMine": "My groomer", "gpAdd": "Add my groomer", "gpName": "Groomer or salon name", "gpFind": "Find a groomer near you", "gpSearchDog": "dog groomer", "gpSearchCat": "cat groomer"});
+Object.assign(I18N.nl,{"gpMine": "Mijn trimmer", "gpAdd": "Mijn trimmer toevoegen", "gpName": "Naam van de trimmer of het salon", "gpFind": "Een trimsalon in je buurt vinden", "gpSearchDog": "hondentrimsalon", "gpSearchCat": "kattentrimsalon"});
+Object.assign(I18N.fr,{"gpWhoQ": "Chez quel toiletteur ?", "gpOther": "Un autre toiletteur", "gpOtherName": "Nom du toiletteur ou du salon", "gpOtherEx": "Ex. salon près des vacances…", "bpWhoQ": "Avec quel comportementaliste ?", "bpOther": "Un autre comportementaliste", "bpOtherName": "Nom du comportementaliste", "bpOtherEx": "Ex. éducateur du club canin…"});
+Object.assign(I18N.en,{"gpWhoQ": "Which groomer?", "gpOther": "Another groomer", "gpOtherName": "Groomer or salon name", "gpOtherEx": "E.g. salon near your holiday spot…", "bpWhoQ": "Which behaviourist?", "bpOther": "Another behaviourist", "bpOtherName": "Behaviourist's name", "bpOtherEx": "E.g. trainer at the dog club…"});
+Object.assign(I18N.nl,{"gpWhoQ": "Bij welke trimmer?", "gpOther": "Een andere trimmer", "gpOtherName": "Naam van de trimmer of het salon", "gpOtherEx": "Bv. salon op vakantie…", "bpWhoQ": "Met welke gedragstherapeut?", "bpOther": "Een andere gedragstherapeut", "bpOtherName": "Naam van de gedragstherapeut", "bpOtherEx": "Bv. trainer van de hondenclub…"});
+Object.assign(I18N.fr,{"vtZipNear": "Trouve un vétérinaire près de chez toi : ton code postal", "vtNameQ": "Tu cherches un vétérinaire en particulier ?", "vtNameL": "Son nom", "vtNameEx": "Nom du cabinet ou de la clinique", "vtNeed": "Indique ton code postal belge (4 chiffres) pour voir les vétérinaires les plus proches.", "vtNoMatch": "Aucun vétérinaire ne correspond à ce nom. Vérifie l'orthographe ou cherche avec le code postal.", "vtFound": "{n} résultat(s) :", "pfZip": "Près de chez toi : code postal ou ville", "pfGo": "Chercher sur la carte", "pfHelp": "La carte de ton téléphone s'ouvre avec les résultats autour de ce code postal.", "bpNameQ": "Tu cherches un comportementaliste en particulier ? Son nom (facultatif)", "gpNameQ": "Tu cherches un toiletteur en particulier ? Son nom (facultatif)", "bpNameEx": "Nom du comportementaliste", "gpNameEx": "Nom du toiletteur ou du salon"});
+Object.assign(I18N.en,{"vtZipNear": "Find a vet near you: your postcode", "vtNameQ": "Looking for a specific vet?", "vtNameL": "Their name", "vtNameEx": "Name of the practice or clinic", "vtNeed": "Enter your Belgian postcode (4 digits) to see the nearest vets.", "vtNoMatch": "No vet matches this name. Check the spelling or search by postcode.", "vtFound": "{n} result(s):", "pfZip": "Near you: postcode or town", "pfGo": "Search on the map", "pfHelp": "Your phone's map opens with the results around this postcode.", "bpNameQ": "Looking for a specific behaviourist? Their name (optional)", "gpNameQ": "Looking for a specific groomer? Their name (optional)", "bpNameEx": "Behaviourist's name", "gpNameEx": "Groomer or salon name"});
+Object.assign(I18N.nl,{"vtZipNear": "Vind een dierenarts in je buurt: je postcode", "vtNameQ": "Zoek je een bepaalde dierenarts?", "vtNameL": "Naam", "vtNameEx": "Naam van de praktijk of kliniek", "vtNeed": "Vul je Belgische postcode (4 cijfers) in om de dichtstbijzijnde dierenartsen te zien.", "vtNoMatch": "Geen dierenarts gevonden met deze naam. Controleer de spelling of zoek op postcode.", "vtFound": "{n} resultaat/resultaten:", "pfZip": "In je buurt: postcode of gemeente", "pfGo": "Zoeken op de kaart", "pfHelp": "De kaart van je telefoon opent met de resultaten rond deze postcode.", "bpNameQ": "Zoek je een bepaalde gedragstherapeut? Naam (optioneel)", "gpNameQ": "Zoek je een bepaalde trimmer? Naam (optioneel)", "bpNameEx": "Naam van de gedragstherapeut", "gpNameEx": "Naam van de trimmer of het salon"});
+Object.assign(I18N.fr,{"rcGo": "Je crée mon carnet"});
+Object.assign(I18N.en,{"rcGo": "Create my health record"});
+Object.assign(I18N.nl,{"rcGo": "Mijn boekje maken"});
+Object.assign(I18N.fr,{"gP": "Crée ton compte pour ouvrir le carnet de santé : il est sauvegardé en ligne et tu le retrouves sur tous tes appareils.", "emOr": "ou", "emTUp": "Créer mon compte avec mon e-mail", "emTIn": "Me connecter avec mon e-mail", "emTReset": "Mot de passe oublié", "emPass": "Mot de passe", "emPassH": "Au moins 8 caractères.", "emGoUp": "Créer mon compte", "emGoIn": "Me connecter", "emGoReset": "Recevoir un lien", "emToIn": "J'ai déjà un compte : me connecter", "emToUp": "Pas encore de compte ? En créer un", "emForgot": "Mot de passe oublié ?", "emPassShort": "Ton mot de passe doit faire au moins 8 caractères.", "emCheck": "C'est presque fini ! On t'a envoyé un e-mail à {email} : clique sur le lien pour confirmer ton adresse, puis reviens ici. Pense à regarder dans les indésirables.", "emExists": "Tu as déjà un compte avec cette adresse : connecte-toi.", "emBad": "E-mail ou mot de passe incorrect.", "emNotConfirmed": "Confirme d'abord ton adresse : clique sur le lien reçu par e-mail (regarde aussi dans les indésirables).", "emResetSent": "On t'a envoyé un lien à {email} pour choisir un nouveau mot de passe.", "emErr": "Oups, ça n'a pas marché. Réessaie dans un instant.", "emNeed": "Crée d'abord ton compte (Google ou e-mail) pour ouvrir le carnet de santé.", "npT": "Choisis ton nouveau mot de passe", "npGo": "Enregistrer", "npDone": "Ton mot de passe est changé ✓"});
+Object.assign(I18N.en,{"gP": "Create your account to open the health record: it's saved online and you'll find it on all your devices.", "emOr": "or", "emTUp": "Create my account with my email", "emTIn": "Log in with my email", "emTReset": "Forgot password", "emPass": "Password", "emPassH": "At least 8 characters.", "emGoUp": "Create my account", "emGoIn": "Log in", "emGoReset": "Send me a link", "emToIn": "I already have an account: log in", "emToUp": "No account yet? Create one", "emForgot": "Forgot your password?", "emPassShort": "Your password must be at least 8 characters.", "emCheck": "Almost done! We've sent an email to {email}: click the link to confirm your address, then come back here. Check your spam folder too.", "emExists": "You already have an account with this address: log in.", "emBad": "Wrong email or password.", "emNotConfirmed": "Please confirm your address first: click the link in the email (check your spam folder too).", "emResetSent": "We've sent a link to {email} to choose a new password.", "emErr": "Oops, that didn't work. Try again in a moment.", "emNeed": "Create your account first (Google or email) to open the health record.", "npT": "Choose your new password", "npGo": "Save", "npDone": "Your password has been changed ✓"});
+Object.assign(I18N.nl,{"gP": "Maak je account aan om het gezondheidsboekje te openen: het wordt online bewaard en je vindt het terug op al je toestellen.", "emOr": "of", "emTUp": "Mijn account aanmaken met mijn e-mailadres", "emTIn": "Inloggen met mijn e-mailadres", "emTReset": "Wachtwoord vergeten", "emPass": "Wachtwoord", "emPassH": "Minstens 8 tekens.", "emGoUp": "Mijn account aanmaken", "emGoIn": "Inloggen", "emGoReset": "Stuur me een link", "emToIn": "Ik heb al een account: inloggen", "emToUp": "Nog geen account? Maak er een aan", "emForgot": "Wachtwoord vergeten?", "emPassShort": "Je wachtwoord moet minstens 8 tekens hebben.", "emCheck": "Bijna klaar! We hebben een e-mail gestuurd naar {email}: klik op de link om je adres te bevestigen en kom dan hier terug. Kijk ook in je spam.", "emExists": "Je hebt al een account met dit adres: log in.", "emBad": "Verkeerd e-mailadres of wachtwoord.", "emNotConfirmed": "Bevestig eerst je adres: klik op de link in de e-mail (kijk ook in je spam).", "emResetSent": "We hebben een link gestuurd naar {email} om een nieuw wachtwoord te kiezen.", "emErr": "Oei, dat lukte niet. Probeer het zo meteen opnieuw.", "emNeed": "Maak eerst je account aan (Google of e-mail) om het gezondheidsboekje te openen.", "npT": "Kies je nieuwe wachtwoord", "npGo": "Opslaan", "npDone": "Je wachtwoord is gewijzigd ✓"});
+Object.assign(I18N.fr,{"lostZipL": "Code postal où il a été perdu", "lostAlertT2": "Prévenir les utilisateurs Swouf de ce code postal", "lostAlertP2": "Une notification sera envoyée uniquement aux personnes qui habitent à ce code postal et qui ont activé les alertes chien perdu.", "lostAlertGo": "🔔 Prévenir le {zip}", "lostAlertSent": "Alerte envoyée aux utilisateurs Swouf du {zip}", "lostAlertSentP": "Elle s'arrête quand tu indiques qu'il est retrouvé, ou toute seule après 30 jours.", "lostAlertOk": "🔔 Alerte envoyée aux utilisateurs Swouf du {zip}", "lostAlertErr": "L'alerte n'a pas pu partir. Vérifie ta connexion et réessaie.", "npLost2": "Alertes chien perdu dans mon code postal", "npLostS": "Quand un chien est perdu au {zip}."});
+Object.assign(I18N.en,{"lostZipL": "Postcode where it got lost", "lostAlertT2": "Alert Swouf users in this postcode", "lostAlertP2": "A notification will be sent only to people who live in this postcode and have turned on lost dog alerts.", "lostAlertGo": "🔔 Alert {zip}", "lostAlertSent": "Alert sent to Swouf users in {zip}", "lostAlertSentP": "It stops when you say your dog is found, or by itself after 30 days.", "lostAlertOk": "🔔 Alert sent to Swouf users in {zip}", "lostAlertErr": "The alert couldn't be sent. Check your connection and try again.", "npLost2": "Lost dog alerts in my postcode", "npLostS": "When a dog gets lost in {zip}."});
+Object.assign(I18N.nl,{"lostZipL": "Postcode waar hij verloren is", "lostAlertT2": "Swouf-gebruikers met deze postcode waarschuwen", "lostAlertP2": "Alleen mensen die op deze postcode wonen en de meldingen voor vermiste honden hebben aangezet, krijgen een melding.", "lostAlertGo": "🔔 {zip} waarschuwen", "lostAlertSent": "Melding verstuurd naar Swouf-gebruikers in {zip}", "lostAlertSentP": "Ze stopt wanneer je aangeeft dat hij terug is, of vanzelf na 30 dagen.", "lostAlertOk": "🔔 Melding verstuurd naar Swouf-gebruikers in {zip}", "lostAlertErr": "De melding kon niet vertrekken. Controleer je verbinding en probeer opnieuw.", "npLost2": "Meldingen vermiste honden in mijn postcode", "npLostS": "Wanneer een hond vermist is in {zip}."});
+Object.assign(I18N.fr,{"snT": "Crée ton compte pour sauvegarder le carnet de {name} en ligne", "snT0": "Crée ton compte pour sauvegarder ton carnet en ligne", "snP": "Rien ne sera perdu : tout ce que tu as déjà noté est envoyé dans ton compte, et tu le retrouves sur tous tes appareils.", "snGo": "Créer mon compte", "gEmailBtn": "Continuer avec mon e-mail", "emCheck": "C'est presque fini ! On t'a envoyé un e-mail à {email} : clique sur le lien pour confirmer ton adresse, puis reviens ici et connecte-toi avec ton mot de passe. Pense à regarder dans les indésirables."});
+Object.assign(I18N.en,{"snT": "Create your account to save {name}'s health record online", "snT0": "Create your account to save your health record online", "snP": "Nothing will be lost: everything you've already noted goes into your account, and you'll find it on all your devices.", "snGo": "Create my account", "gEmailBtn": "Continue with my email", "emCheck": "Almost done! We've sent an email to {email}: click the link to confirm your address, then come back here and log in with your password. Check your spam folder too."});
+Object.assign(I18N.nl,{"snT": "Maak je account aan om het boekje van {name} online te bewaren", "snT0": "Maak je account aan om je boekje online te bewaren", "snP": "Er gaat niets verloren: alles wat je al genoteerd hebt, gaat naar je account en je vindt het terug op al je toestellen.", "snGo": "Mijn account aanmaken", "gEmailBtn": "Verder met mijn e-mailadres", "emCheck": "Bijna klaar! We hebben een e-mail gestuurd naar {email}: klik op de link om je adres te bevestigen, kom dan hier terug en log in met je wachtwoord. Kijk ook in je spam."});
+Object.assign(I18N.fr,{"lostAlertLogin": "Connecte-toi à ton compte Swouf pour prévenir les utilisateurs de ce code postal.", "lostAlertZip": "Indique le code postal où il a été perdu (4 ou 5 chiffres).", "lostAlertMany": "Tu as déjà envoyé 3 alertes en 24 heures. Réessaie demain : en attendant, partage l'affiche.", "pdLoading": "Chargement de l'annonce…", "pdErr": "Impossible de charger l'annonce. Vérifie ta connexion internet et réessaie.", "pdT": "Chien perdu au {zip}", "pdP": "Tu l'as vu ? Contacte son humain, ou partage l'annonce autour de toi.", "pdCall": "Appeler son humain", "pdGoneT": "Annonce terminée", "pdGoneP": "Cette alerte n'est plus active : le chien a peut-être été retrouvé 🎉 Merci d'avoir regardé !", "pdHome": "Retour à Swouf"});
+Object.assign(I18N.en,{"lostAlertLogin": "Log in to your Swouf account to alert users in this postcode.", "lostAlertZip": "Enter the postcode where it got lost (4 or 5 digits).", "lostAlertMany": "You've already sent 3 alerts in 24 hours. Try again tomorrow: in the meantime, share the poster.", "pdLoading": "Loading the alert…", "pdErr": "Couldn't load the alert. Check your internet connection and try again.", "pdT": "Lost dog in {zip}", "pdP": "Have you seen it? Contact its human, or share the alert around you.", "pdCall": "Call its human", "pdGoneT": "Alert closed", "pdGoneP": "This alert is no longer active: the dog may have been found 🎉 Thanks for looking!", "pdHome": "Back to Swouf"});
+Object.assign(I18N.nl,{"lostAlertLogin": "Log in op je Swouf-account om gebruikers met deze postcode te waarschuwen.", "lostAlertZip": "Vul de postcode in waar hij verloren is (4 of 5 cijfers).", "lostAlertMany": "Je hebt al 3 meldingen verstuurd in 24 uur. Probeer morgen opnieuw: deel intussen de affiche.", "pdLoading": "Oproep laden…", "pdErr": "De oproep kon niet geladen worden. Controleer je internetverbinding en probeer opnieuw.", "pdT": "Hond vermist in {zip}", "pdP": "Heb je hem gezien? Contacteer zijn baasje, of deel de oproep in je buurt.", "pdCall": "Zijn baasje bellen", "pdGoneT": "Oproep afgelopen", "pdGoneP": "Deze melding is niet meer actief: de hond is misschien teruggevonden 🎉 Bedankt om te kijken!", "pdHome": "Terug naar Swouf"});
 function setLang(l){
   LANG=l; document.documentElement.lang=l;
   document.querySelectorAll('[data-i18n]').forEach(el=>el.textContent=T(el.dataset.i18n));
@@ -2378,13 +2476,14 @@ function submitProfile(e){
   if(email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){ $('#e-email').textContent=T('errEmail'); $('#f-email').focus(); return; }
   if(!zipOk(country,zip)){ $('#e-zip').textContent=T('errZip'); $('#f-zip').focus(); return; }
   if(!$('#f-consent').checked){ $('#e-consent').textContent=T('errConsent'); $('#f-consent').focus(); return; }
+  if(!sbUser&&!profile){ toast(T('emNeed')); return; }
   const isNew=!profile;
   profile={name,email,lang:LANG,country,zip,news:$('#f-news').checked,consent:(profile&&profile.consent)||new Date().toISOString()};
   store.set('swoof-profile',profile); track('inscription');
   if(isNew){ const mail=email||(sbUser&&sbUser.email)||null;
     sendRow('app_signups',{first_name:name,email:mail,lang:LANG,country,zip,newsletter:!!profile.news});
     if(profile.news&&mail) sendRow('newsletter_subscribers',{email:mail,first_name:name,lang:LANG,country,zip}); }
-  editing=false; if(isNew&&wantCat&&!petsFull()){ wantCat=false; openDogForm(-1,'cat'); } else goHome(); if(isNew) toast(T('suDone'));
+  editing=false; if(isNew&&wantCat&&!petsFull()){ wantCat=false; openDogForm(-1,'cat'); } else if(isNew&&(wantDog||store.get('swouf-want-dog',false))&&!petsFull()){ wantDog=false; store.set('swouf-want-dog',false); openDogForm(-1,'dog'); } else goHome(); if(isNew) toast(T('suDone'));
 }
 
 /* ===== Écran avant le résultat ===== */
@@ -2432,13 +2531,14 @@ const vaccLbl=(d,k)=>T(isCat(d)?({classic:'vcTC',felv:'vcFelv',rabies:'vRabies',
 const vaccMonths=(d,k)=>isCat(d)?12:(k==='rabies'?36:12);
 function H(d){ d.health=d.health||{}; const h=d.health;
   h.steril=h.steril||{done:null,date:''}; h.vacc=h.vacc||[]; h.verm=h.verm||{freq:'3m',items:[]}; h.para=h.para||{freq:'1m',items:[]};
-  h.osteo=h.osteo||{freq:'1y',items:[]}; h.vet=h.vet||[]; h.groom=h.groom||[]; h.meds=h.meds||[]; h.allergies=(h.allergies||[]).map(a=>typeof a==='string'?{name:a}:a); h.alFood=h.alFood||[]; h.alCare=h.alCare||[]; h.desens=h.desens||{prod:'',items:[]}; h.alRemark=h.alRemark||''; h.alDocs=h.alDocs||[]; h.vetDocs=h.vetDocs||[]; h.osteoDocs=h.osteoDocs||[]; h.weight=h.weight||[]; h.weightNote=h.weightNote||''; h.osteoPro=h.osteoPro||{}; h.vetPro=h.vetPro||{};
+  h.osteo=h.osteo||{freq:'1y',items:[]}; h.vet=h.vet||[]; h.groom=h.groom||[]; h.meds=h.meds||[]; h.allergies=(h.allergies||[]).map(a=>typeof a==='string'?{name:a}:a); h.alFood=h.alFood||[]; h.alCare=h.alCare||[]; h.desens=h.desens||{prod:'',items:[]}; h.alRemark=h.alRemark||''; h.alDocs=h.alDocs||[]; h.vetDocs=h.vetDocs||[]; h.osteoDocs=h.osteoDocs||[]; h.behav=h.behav||[]; h.bgoal=h.bgoal||[]; h.btask=h.btask||[]; h.behavDocs=h.behavDocs||[]; h.behavPro=h.behavPro||{}; h.groomPro=h.groomPro||{}; h.weight=h.weight||[]; h.weightNote=h.weightNote||''; h.osteoPro=h.osteoPro||{}; h.vetPro=h.vetPro||{};
   ['verm','para','osteo'].forEach(k=>{ const f=freqsFor(d,k); if(!f.includes(h[k].freq)) h[k].freq=isCat(d)?DEF_CAT[k]:f[1]; }); return h; }
 function saveDogs(){ return store.set('swouf-dogs',dogs); }
 /* date du prochain soin d'une section à fréquence */
 function secNext(h,k){ const sec=h[k]; if(sec.freq==='custom'||sec.freq==='free') return sec.customNext||''; const l=lastOf(sec.items); return l?nextFrom(l.date,sec.freq):''; }
 const vaccNext=(h,kind)=>{ const l=lastOf(h.vacc.filter(v=>v.kind===kind)); return l?l.next:''; };
 const desNext=h=>h.desens.items.filter(v=>v.date>=todayISO()).sort((a,b)=>a.date.localeCompare(b.date))[0];
+const behavNext=h=>h.behav.filter(v=>v.date>=todayISO()).sort((a,b)=>a.date.localeCompare(b.date))[0];
 const groomNext=h=>h.groom.filter(v=>v.date>=todayISO()).sort((a,b)=>a.date.localeCompare(b.date))[0];
 const vetNext=h=>h.vet.filter(v=>v.date>=todayISO()).sort((a,b)=>a.date.localeCompare(b.date))[0];
 function reminders(d){
@@ -2447,6 +2547,7 @@ function reminders(d){
   [['verm','hVerm'],['para','hPara'],['osteo','hOsteo']].forEach(([k,l])=>{ const n=secNext(h,k); if(n) out.push({date:n,txt:T(l),sec:k,lead:k==='osteo'?osteoLead(h,n):REM_DAYS}); });
   const inj=desNext(h); if(inj) out.push({date:inj.date,txt:T('desensRem')+(inj.qty?' · '+inj.qty:''),sec:'allergy',lead:REM_DAYS});
   const v=vetNext(h); if(v) out.push({date:v.date,txt:T('vetAppt')+(v.who?' · '+v.who:''),sec:'vet'});
+  const bh=behavNext(h); if(bh) out.push({date:bh.date,txt:T('bhAppt')+(bh.who?' · '+bh.who:''),sec:'behav',lead:2}); /* comportementaliste : rappel 2 jours avant + le jour J */
   const g=groomNext(h); if(g) out.push({date:g.date,txt:T('groomAppt')+(g.who?' · '+g.who:''),sec:'groom',lead:2}); /* toilettage : rappel 2 jours avant + le jour J */
   h.meds.forEach(m=>{ if(!m.start||m.stop) return; const end=medEnd(m); if(t>=m.start && t<=end) out.push({date:t,txt:`${T('medGive')} ${m.name}${m.dose?' ('+m.dose+')':''} · ${T('mf_'+medFreqOn(m,t))}${medWhen(m)?' · '+medWhen(m):''}`,sec:'meds'}); });
   return out.sort((a,b)=>a.date.localeCompare(b.date));
@@ -2458,10 +2559,11 @@ function remClass(iso){ const t=todayISO(); return iso<t?'late':iso===t?'today':
 function remWhen(iso){ const t=todayISO(); if(iso<t) return T('late'); if(iso===t) return T('today'); const n=Math.round((new Date(iso)-new Date(t))/DAY); return n===1?T('tomorrow'):n<=31?T('inDays').replace('{n}',n):fmtD(iso); }
 function sterTxt(d){ const st=H(d).steril; if(st.done===null) return ''; const g=d.sex==='m'?'M':d.sex==='f'?'F':''; return T((st.done?'sterYes':'sterNo')+g); }
 /* ---- page du chien : en-tête + rappels + tuiles ---- */
-const TILES=[['vet','hVet','🩺'],['osteo','hOsteo','🤲'],['groom','hGroom','✂️'],['vacc','hVacc','💉'],['meds','hMeds','📋'],['para','hPara','🛡️'],['verm','hVerm','💊'],['weight','hWeight','⚖️'],['allergy','hAllergy','⚠️']];
+const TILES=[['vet','hVet'],['osteo','hOsteo'],['groom','hGroom'],['behav','hBehav'],['vacc','hVacc'],['meds','hMeds'],['para','hPara'],['verm','hVerm'],['weight','hWeight'],['allergy','hAllergy']].map(([k,l])=>[k,l,`<img src="img/carnet-${k}.webp" alt="" width="56" height="56" loading="lazy">`]);
 function tileInfo(h,k){
   if(k==='vacc'){ const d=dogs[selDog]; const n=VACC_KINDS(d).map(x=>vaccNext(h,x)).filter(Boolean).sort()[0]; return n?{n}:{empty:!h.vacc.length}; }
   if(k==='verm'||k==='para'||k==='osteo'){ const n=secNext(h,k); return n?{n}:{empty:!h[k].items.length}; }
+  if(k==='behav'){ const v=behavNext(h); if(v) return {n:v.date}; const open=h.btask.filter(x=>!x.done).length; return {txt:open?T('bhTasksLeft').replace('{n}',open):(h.behav.length?T('vetCount').replace('{n}',h.behav.length):''),empty:!h.behav.length&&!h.bgoal.length&&!h.btask.length}; }
   if(k==='groom'){ const v=groomNext(h); return v?{n:v.date}:{txt:h.groom.length?T('vetCount').replace('{n}',h.groom.length):'',empty:!h.groom.length}; }
   if(k==='vet'){ const v=vetNext(h); return v?{n:v.date}:{txt:h.vet.length?T('vetCount').replace('{n}',h.vet.length):'',empty:!h.vet.length}; }
   if(k==='meds'){ const t=todayISO(), act=h.meds.filter(m=>m.start&&!m.stop&&t>=m.start&&t<=medEnd(m)); return {txt:act.length?T('medActive').replace('{n}',act.length):T('medNone'),empty:!h.meds.length}; }
@@ -2520,7 +2622,7 @@ function freqBlock(h,k){
 function openSec(k){ curSec=k; renderSec(); show('hsec'); }
 function renderSec(){
   const d=dogs[selDog], h=H(d), k=curSec, t=todayISO();
-  const title={groom:'hGroom',weight:'hWeight',vacc:'hVacc',verm:'hVerm',para:'hPara',osteo:'hOsteo',vet:'hVet',meds:'hMeds',allergy:'hAllergy'}[k];
+  const title={behav:'hBehav',groom:'hGroom',weight:'hWeight',vacc:'hVacc',verm:'hVerm',para:'hPara',osteo:'hOsteo',vet:'hVet',meds:'hMeds',allergy:'hAllergy'}[k];
   let x=`<h1 class="pg-title">${T(title)}</h1><p class="note" style="margin:-8px 0 0">${esc(d.name)}</p>`+(k==='allergy'?'':`<button type="button" class="btn btn-dark" data-add="${k}">+ ${T('addLine_'+k)}</button>`);
   if(k==='vacc') x+=`<p class="hs-tip">${T(isCat(d)?'tipVaccCat':'tipVacc')}</p>`+itemsList('vacc',h.vacc,v=>`<strong>${vaccLbl(d,v.kind)}</strong> · ${fmtD(v.date)}<small>${T('nextLbl')} ${fmtD(v.next)}</small>`);
   if(k==='verm'||k==='para') x+=(k==='para'&&(isCat(d)||nCats())?`<p class="perm-warn">⚠️ ${T(isCat(d)?'permCat':'permDog')}</p>`:'')+freqBlock(h,k)+`<p class="hs-tip">${T((k==='verm'?'tipVerm':'tipPara')+(isCat(d)?'Cat':''))}</p><h3 class="sec-title">${T('history')}</h3>`+itemsList(k,h[k].items,v=>`<strong>${esc(v.prod||'—')}</strong>${v.qty?' · '+esc(v.qty):''}<small>${fmtD(v.date)}</small>`);
@@ -2530,8 +2632,9 @@ function renderSec(){
     x+=osteoPro(h,'vet')+`<h3 class="sec-title">${T('vetNext')}</h3>${up.length?`<ul class="hs-list">${up.map(o=>row(o,false)).join('')}</ul>`:`<p class="hs-empty">${T('vetNone')}</p>`}<h3 class="sec-title">${T('vetPast')}</h3>${past.length?`<form class="cm-search vq-bar" role="search" onsubmit="return false"><span aria-hidden="true">🔍</span><input type="search" id="vq" placeholder="${T('vqPh')}" aria-label="${T('vqPh')}" autocomplete="off" enterkeyhint="search"></form><p class="hs-empty hidden" id="vq-none"></p><ul class="hs-list" id="vq-list">${past.map((o,n)=>row(o,n===0)).join('')}</ul>`:`<p class="hs-empty">${T('hEmpty')}</p>`}`+`<div class="vet-docs"><h3 class="sec-title">📎 ${T('alDocsT')}</h3>${docsBlock(h.vetDocs)}</div>`+`<button type="button" class="d-row op-find" id="vt-find"><span class="d-lbl">🔎 ${T('vtFind')}</span>${ICON_CHEV}</button>`; }
   if(k==='groom'){ const up=h.groom.map((v,i)=>({v,i})).filter(o=>o.v.date>=t).sort((a,b)=>a.v.date.localeCompare(b.v.date)), past=h.groom.map((v,i)=>({v,i})).filter(o=>o.v.date<t).sort((a,b)=>b.v.date.localeCompare(a.v.date));
     const row=({v,i},open)=>`<li class="hs-item"><details class="txt" ${open?'open':''}><summary><strong>${fmtD(v.date)}${v.time?' · '+esc(v.time):''}</strong>${v.who?' · '+esc(v.who):''}</summary>${v.what?`<p class="vd"><b>${T('grWhatS')}</b> ${esc(v.what)}</p>`:''}${v.note?`<p class="vd"><b>${T('vetNoteS')}</b> ${esc(v.note)}</p>`:''}${!v.what&&!v.note?`<p class="vd">${T('noDetail')}</p>`:''}<div class="vet-act"><button type="button" class="hs-add" data-edit-groom="${i}">✏️ ${T('edit')}</button><button type="button" class="hs-add del" data-del-item="groom:${i}">🗑️ ${T('delAction')}</button></div></details></li>`;
-    x+=`<p class="hs-tip">${T('grTip')}</p><h3 class="sec-title">${T('vetNext')}</h3>${up.length?`<ul class="hs-list">${up.map(o=>row(o,false)).join('')}</ul>`:`<p class="hs-empty">${T('grNone')}</p>`}<h3 class="sec-title">${T('vetPast')}</h3>${past.length?`<ul class="hs-list">${past.map((o,n)=>row(o,n===0)).join('')}</ul>`:`<p class="hs-empty">${T('hEmpty')}</p>`}`; }
+    x+=osteoPro(h,'groom')+proFind('gp')+`<p class="hs-tip">${T('grTip')}</p><h3 class="sec-title">${T('vetNext')}</h3>${up.length?`<ul class="hs-list">${up.map(o=>row(o,false)).join('')}</ul>`:`<p class="hs-empty">${T('grNone')}</p>`}<h3 class="sec-title">${T('vetPast')}</h3>${past.length?`<ul class="hs-list">${past.map((o,n)=>row(o,n===0)).join('')}</ul>`:`<p class="hs-empty">${T('hEmpty')}</p>`}`; }
   if(k==='meds') x+=medsPage(h);
+  if(k==='behav') x+=behavPage(h);
   if(k==='allergy') x+=allergyPage(h);
   if(k==='weight') x+=weightPage(h);
   $('#hsecBody').innerHTML=x;
@@ -2540,7 +2643,9 @@ function renderSec(){
   document.querySelectorAll('#hsecBody [data-add]').forEach(b=>b.onclick=()=>openHForm(b.dataset.add));
   if($('#vt-find')) $('#vt-find').onclick=openVets;
   document.querySelectorAll('#hsecBody [data-edit-vet]').forEach(b=>b.onclick=()=>openHForm('vet',+b.dataset.editVet));
+  if(k==='behav') bindBehav(h);
   document.querySelectorAll('#hsecBody [data-edit-groom]').forEach(b=>b.onclick=()=>openHForm('groom',+b.dataset.editGroom));
+  if(k==='groom') document.querySelectorAll('#hsecBody [data-add-pro]').forEach(b=>b.onclick=()=>openHForm('groompro'));
   if(k==='allergy') bindAllergy(h);
   if(k==='weight') $('#wt-save').onclick=()=>{ h.weightNote=$('#wt-note').value.trim(); saveDogs(); toast(T('wtSaved')); };
   if(k==='meds') bindMeds(h);
@@ -2549,10 +2654,10 @@ function renderSec(){
   document.querySelectorAll('#hsecBody [data-del-item]').forEach(b=>b.onclick=()=>{ const [kk,i]=b.dataset.delItem.split(':'); const arr=(kk==='verm'||kk==='para'||kk==='osteo')?h[kk].items:kk==='desens'?h.desens.items:h[kk]; askConfirm(T('delQ'),()=>{ arr.splice(+i,1); saveDogs(); renderSec(); toast(T('deletedOk')); }); });
 }
 /* ---- ostéopathe : ses coordonnées + recherche (bientôt) ---- */
-function osteoPro(h,kind){ kind=kind||'osteo'; const o=kind==='vet'?h.vetPro:h.osteoPro, has=o.name||o.tel||o.addr||o.email;
+function osteoPro(h,kind){ kind=kind||'osteo'; const o=kind==='vet'?h.vetPro:kind==='behav'?h.behavPro:kind==='groom'?h.groomPro:h.osteoPro, has=o.name||o.tel||o.addr||o.email;
   const tel=(o.tel||'').replace(/[^0-9+]/g,''), maps=o.addr?`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(o.addr)}`:'';
-  const card=has?`<div class="pro-card"><p class="pro-k">${T(kind==='vet'?'vpMine':'opMine')}</p><strong class="pro-n">${esc(o.name||'—')}</strong>${o.addr?`<span class="pro-l">📍 ${esc(o.addr)}</span>`:''}${o.tel?`<span class="pro-l">📞 ${esc(o.tel)}</span>`:''}${o.email?`<span class="pro-l">✉️ ${esc(o.email)}</span>`:''}${o.note?`<span class="pro-l pro-note">${esc(o.note)}</span>`:''}<div class="vet-act">${tel?`<a class="hs-add" href="tel:${tel}">📞 ${T('vtCall')}</a>`:''}${maps?`<a class="hs-add" href="${maps}" target="_blank" rel="noopener">📍 ${T('opMap')}</a>`:''}<button type="button" class="hs-add del" data-add-pro="${kind}">✏️ ${T('edit')}</button></div></div>`
-    :`<button type="button" class="d-row" data-add-pro="${kind}"><span class="d-lbl">${kind==='vet'?'🩺 '+T('vpAdd'):'🤲 '+T('opAdd')}</span>${ICON_CHEV}</button>`;
+  const card=has?`<div class="pro-card"><p class="pro-k">${T(kind==='vet'?'vpMine':kind==='behav'?'bpMine':kind==='groom'?'gpMine':'opMine')}</p><strong class="pro-n">${esc(o.name||'—')}</strong>${o.addr?`<span class="pro-l">📍 ${esc(o.addr)}</span>`:''}${o.tel?`<span class="pro-l">📞 ${esc(o.tel)}</span>`:''}${o.email?`<span class="pro-l">✉️ ${esc(o.email)}</span>`:''}${o.note?`<span class="pro-l pro-note">${esc(o.note)}</span>`:''}<div class="vet-act">${tel?`<a class="hs-add" href="tel:${tel}">📞 ${T('vtCall')}</a>`:''}${maps?`<a class="hs-add" href="${maps}" target="_blank" rel="noopener">📍 ${T('opMap')}</a>`:''}<button type="button" class="hs-add del" data-add-pro="${kind}">✏️ ${T('edit')}</button></div></div>`
+    :`<button type="button" class="d-row" data-add-pro="${kind}"><span class="d-lbl">${kind==='vet'?'🩺 '+T('vpAdd'):kind==='behav'?'🧑‍🏫 '+T('bpAdd'):kind==='groom'?'✂️ '+T('gpAdd'):'🤲 '+T('opAdd')}</span>${ICON_CHEV}</button>`;
   return card; }
 const osteoFind=()=>`<button type="button" class="d-row op-find" id="op-find"><span class="d-lbl">🔎 ${T('opFind')}</span><span class="soon">${T('soon')}</span></button>`;
 /* ---- allergies ---- */
@@ -2593,7 +2698,7 @@ function bindDocs(arr){
   const q=s=>document.querySelectorAll('#hsecBody '+s), f=$('#doc-file');
   q('[data-docdel]').forEach(b=>b.onclick=()=>askConfirm(T('alDocDelQ'),()=>{ arr.splice(+b.dataset.docdel,1); saveDogs(); renderSec(); toast(T('deletedOk')); }));
   q('[data-doc]').forEach(b=>b.onclick=()=>openDoc(arr[+b.dataset.doc]));
-  if($('#docadd')) $('#docadd').onclick=()=>{ const hh=H(dogs[selDog]); if(hh.vetDocs.length+hh.alDocs.length+hh.osteoDocs.length>=MAX_DOCS){ askConfirm(T('docLimit').replace('{n}',MAX_DOCS),()=>{},'OK',true); return; } f.value=''; f.click(); };
+  if($('#docadd')) $('#docadd').onclick=()=>{ const hh=H(dogs[selDog]); if(hh.vetDocs.length+hh.alDocs.length+hh.osteoDocs.length+hh.behavDocs.length>=MAX_DOCS){ askConfirm(T('docLimit').replace('{n}',MAX_DOCS),()=>{},'OK',true); return; } f.value=''; f.click(); };
   if(f) f.onchange=()=>{ const file=f.files[0]; if(file) addDoc(arr,file); };
 }
 function bindAllergy(h){
@@ -2632,17 +2737,21 @@ function openHForm(key,editIdx){
   if(key==='osteo') b=fld('hf-date',T('dateDone'),'date',t)+fld('hf-note',T('osteoNote'),'textarea');
   const ev=(key==='vet'&&hfEdit>=0)?H(dogs[selDog]).vet[hfEdit]:{};
   const eg=(key==='groom'&&hfEdit>=0)?H(dogs[selDog]).groom[hfEdit]:{};
-  if(key==='groom') b=fld('hf-date',T('dateVisit'),'date',eg.date||t)+fld('hf-time',T('grTime'),'time',eg.time||'')+fld('hf-who',T('grWho'),'text',eg.who||'')+fld('hf-what',T('grWhat'),'textarea',eg.what||'')+fld('hf-note',T('grNote'),'textarea',eg.note||'');
+  const eb=(key==='behav'&&hfEdit>=0)?H(dogs[selDog]).behav[hfEdit]:{}, eo=((key==='bgoal'||key==='btask')&&hfEdit>=0)?H(dogs[selDog])[key][hfEdit]:{};
+  if(key==='behav') b=fld('hf-date',T('dateVisit'),'date',eb.date||t)+fld('hf-time',T('grTime'),'time',eb.time||'')+proWhoField(eb,'behav')+fld('hf-what',T('bhWhat'),'textarea',eb.what||'')+fld('hf-note',T('bNote'),'textarea',eb.note||'');
+  if(key==='bgoal') b=fld('hf-what',T('bgWhat'),'text',eo.text||'',`placeholder="${T('bgEx')}"`)+fld('hf-note',T('bNote'),'textarea',eo.note||'');
+  if(key==='btask') b=fld('hf-what',T('btWhat'),'text',eo.text||'',`placeholder="${T('btEx')}"`)+fld('hf-when',T('btWhen'),'text',eo.when||'',`placeholder="${T('btWhenEx')}"`)+fld('hf-note',T('bNote'),'textarea',eo.note||'');
+  if(key==='groom') b=fld('hf-date',T('dateVisit'),'date',eg.date||t)+fld('hf-time',T('grTime'),'time',eg.time||'')+proWhoField(eg,'groom')+fld('hf-what',T('grWhat'),'textarea',eg.what||'')+fld('hf-note',T('grNote'),'textarea',eg.note||'');
   if(key==='vet') b=fld('hf-date',T('dateVisit'),'date',ev.date||t)+vetWhoField(ev)+fld('hf-what',T('vetWhat'),'textarea',ev.what||'')+fld('hf-note',T('vetNote'),'textarea',ev.note||'')+`<p class="hs-tip">${T('vetTip')}</p>`;
   if(key==='meds') b=fld('hf-name',T('medName'))+fld('hf-dose',T('qty'),'text','',`placeholder="${T('qtyEx')}"`)+`<div class="field"><label class="lbl" for="hf-freq">${T('medFreq')}</label><select id="hf-freq">${MED_FREQS.map(f=>`<option value="${f}">${T('mf_'+f)}</option>`).join('')}</select></div><div class="row2 meds-row">`+fld('hf-start',T('medStart'),'date',t)+fld('hf-days',T('medDays'),'number','7','min="1" inputmode="numeric"')+`</div><div id="hf-steps"></div><button type="button" class="hs-add md-addstep" id="hf-addstep">+ ${T('medAddStep')}</button><p class="hs-tip md-tip">${T('medStepTip')}</p><div class="field"><span class="lbl">${T('medWhenQ')}</span><div class="md-when" id="hf-when">${MED_WHEN.map(w=>`<label class="md-w"><input type="checkbox" value="${w}"><span>${T('mw_'+w)}</span></label>`).join('')}</div></div>`+fld('hf-note',T('medNote'),'textarea','',`placeholder="${T('medNoteEx')}"`)+`<label class="check"><input type="checkbox" id="hf-remind" checked><span>${T('medRemind')}</span></label>`;
   const hh=H(dogs[selDog]), ed=hfEdit>=0?({allergy:hh.allergies,alfood:hh.alFood,alcare:hh.alCare,alinj:hh.desens.items}[key]||[])[hfEdit]||{}:{};
-  if(key==='osteopro'||key==='vetpro'){ const o=key==='vetpro'?hh.vetPro:hh.osteoPro; b=fld('hf-name',T(key==='vetpro'?'vpName':'opName'),'text',o.name||'')+fld('hf-tel',T('vmTel'),'tel',o.tel||'','inputmode="tel"')+fld('hf-addr',T('opAddr'),'text',o.addr||'',`placeholder="${T('opAddrEx')}"`)+fld('hf-mail',T('opMail'),'email',o.email||'','autocapitalize="off"')+fld('hf-note',T('alNote'),'textarea',o.note||''); }
+  if(key==='osteopro'||key==='vetpro'||key==='behavpro'||key==='groompro'){ const o=key==='vetpro'?hh.vetPro:key==='behavpro'?hh.behavPro:key==='groompro'?hh.groomPro:hh.osteoPro; b=fld('hf-name',T(key==='vetpro'?'vpName':key==='behavpro'?'bpName':key==='groompro'?'gpName':'opName'),'text',o.name||'')+fld('hf-tel',T('vmTel'),'tel',o.tel||'','inputmode="tel"')+fld('hf-addr',T('opAddr'),'text',o.addr||'',(key==='groompro'||key==='behavpro')?'':`placeholder="${T('opAddrEx')}"`)+fld('hf-mail',T('opMail'),'email',o.email||'','autocapitalize="off"')+fld('hf-note',T('alNote'),'textarea',o.note||''); }
   if(key==='allergy') b=fld('hf-all',T('allergyQ'),'text',ed.name||'',`placeholder="${T('allergyEx')}"`);
   if(key==='alfood') b=fld('hf-name',T('alFoodName'),'text',ed.name||'',`placeholder="${T('alFoodEx')}"`)+fld('hf-date',T('alSince'),'date',ed.since||'')+fld('hf-note',T('alNote'),'textarea',ed.note||'');
   if(key==='alcare') b=fld('hf-name',T('alCareName'),'text',ed.name||'',`placeholder="${T('alCareEx')}"`)+fld('hf-when',T('alWhen'),'text',ed.when||'',`placeholder="${T('alWhenEx')}"`)+fld('hf-note',T('alNote'),'textarea',ed.note||'');
   if(key==='alinj') b=fld('hf-date',T('alInjDate'),'date',ed.date||calPick||t)+fld('hf-qty',T('qty'),'text',ed.qty||'',`placeholder="${T('alQtyEx')}"`)+fld('hf-prod',T('alDesProd'),'text',hh.desens.prod||'',`placeholder="${T('alDesProdEx')}"`)+fld('hf-note',T('alReact'),'textarea',ed.note||'',`placeholder="${T('alReactEx')}"`)+`<p class="hs-tip">${T('alInjTip')}</p>`;
   calPick='';
-  if(key==='osteopro'||key==='vetpro'){ $('#hf-title').textContent=T(key==='vetpro'?'vpMine':'opTitle'); } else $('#hf-title').textContent=T(hfEdit>=0?(key==='vet'?'editVet':key==='groom'?'grEdit':key==='alinj'?'alInjEdit':'editLine'):'addLine_'+key);
+  if(key==='osteopro'||key==='vetpro'||key==='behavpro'||key==='groompro'){ $('#hf-title').textContent=T(key==='vetpro'?'vpMine':key==='behavpro'?'bpMine':key==='groompro'?'gpMine':'opTitle'); } else $('#hf-title').textContent=T(hfEdit>=0?(key==='vet'?'editVet':key==='groom'?'grEdit':key==='behav'?'bhEdit':key==='bgoal'?'bgEdit':key==='btask'?'btEdit':key==='alinj'?'alInjEdit':'editLine'):'addLine_'+key);
   $('#hf-body').innerHTML=b; $('#hf-err').textContent=''; $('#hform').classList.remove('hidden');
   if($('#hf-kind')){ const upd=()=>{ $('#hf-next').value=addMonths($('#hf-date').value||t,vaccMonths(dogs[selDog],$('#hf-kind').value)); }; $('#hf-kind').onchange=upd; $('#hf-date').onchange=upd; }
 }
@@ -2653,10 +2762,12 @@ function submitHForm(e){
   if(hfKey==='verm'||hfKey==='para'){ if(!need(v('hf-date'))) return; h[hfKey].items.push({date:v('hf-date'),prod:v('hf-prod').trim(),qty:v('hf-qty').trim()}); if(h[hfKey].freq==='custom') h[hfKey].customNext=''; }
   if(hfKey==='weight'){ const kg=parseFloat(v('hf-kg').replace(',','.')); if(!v('hf-date')||!(kg>0&&kg<200)){ $('#hf-err').textContent=T('errKg'); return; } h.weight.push({date:v('hf-date'),kg:Math.round(kg*100)/100,note:v('hf-note').trim()}); }
   if(hfKey==='osteo'){ if(!need(v('hf-date'))) return; h.osteo.items.push({date:v('hf-date'),note:v('hf-note').trim()}); if(h.osteo.freq==='free') h.osteo.customNext=''; }
-  if(hfKey==='groom'){ if(!need(v('hf-date'))) return; const o={date:v('hf-date'),time:v('hf-time'),who:v('hf-who').trim(),what:v('hf-what').trim(),note:v('hf-note').trim()}; if(hfEdit>=0) h.groom[hfEdit]=o; else h.groom.push(o); }
+  if(hfKey==='behav'){ if(!need(v('hf-date'))) return; const o={date:v('hf-date'),time:v('hf-time'),who:proWhoValue('behav'),what:v('hf-what').trim(),note:v('hf-note').trim()}; if(hfEdit>=0) h.behav[hfEdit]=o; else h.behav.push(o); }
+  if(hfKey==='bgoal'||hfKey==='btask'){ if(!need(v('hf-what').trim())) return; const old=hfEdit>=0?h[hfKey][hfEdit]:{}; const o={text:v('hf-what').trim(),note:v('hf-note').trim(),done:!!old.done,added:old.added||todayISO()}; if(old.doneOn) o.doneOn=old.doneOn; if(hfKey==='btask') o.when=v('hf-when').trim(); if(hfEdit>=0) h[hfKey][hfEdit]=o; else h[hfKey].push(o); }
+  if(hfKey==='groom'){ if(!need(v('hf-date'))) return; const o={date:v('hf-date'),time:v('hf-time'),who:proWhoValue('groom'),what:v('hf-what').trim(),note:v('hf-note').trim()}; if(hfEdit>=0) h.groom[hfEdit]=o; else h.groom.push(o); }
   if(hfKey==='vet'){ if(!need(v('hf-date'))) return; const o={date:v('hf-date'),who:vetWhoValue(),what:v('hf-what').trim(),note:v('hf-note').trim()}; if(hfEdit>=0) h.vet[hfEdit]=o; else h.vet.push(o); }
   if(hfKey==='meds'){ if(!need(v('hf-name').trim()&&v('hf-start'))) return; const more=[...document.querySelectorAll('#hf-steps .md-step')].map(r=>({freq:r.querySelector('select').value,days:Math.max(1,parseInt(r.querySelector('input').value,10)||1)})); const o={name:v('hf-name').trim(),dose:v('hf-dose').trim(),freq:v('hf-freq'),start:v('hf-start'),days:Math.max(1,parseInt(v('hf-days'),10)||1),remind:$('#hf-remind').checked}; const nt=v('hf-note').trim(); if(nt) o.note=nt; const wh=[...document.querySelectorAll('#hf-when input:checked')].map(i=>i.value); if(wh.length) o.when=wh; if(more.length) o.more=more; h.meds.push(o); }
-  if(hfKey==='osteopro'||hfKey==='vetpro'){ h[hfKey==='vetpro'?'vetPro':'osteoPro']={name:v('hf-name').trim(),tel:v('hf-tel').trim(),addr:v('hf-addr').trim(),email:v('hf-mail').trim(),note:v('hf-note').trim()}; }
+  if(hfKey==='osteopro'||hfKey==='vetpro'||hfKey==='behavpro'||hfKey==='groompro'){ h[hfKey==='vetpro'?'vetPro':hfKey==='behavpro'?'behavPro':hfKey==='groompro'?'groomPro':'osteoPro']={name:v('hf-name').trim(),tel:v('hf-tel').trim(),addr:v('hf-addr').trim(),email:v('hf-mail').trim(),note:v('hf-note').trim()}; }
   const put=(arr,o)=>{ if(hfEdit>=0) arr[hfEdit]=o; else arr.push(o); };
   if(hfKey==='allergy'){ if(!need(v('hf-all').trim())) return; put(h.allergies,{name:v('hf-all').trim()}); }
   if(hfKey==='alfood'){ if(!need(v('hf-name').trim())) return; put(h.alFood,{name:v('hf-name').trim(),since:v('hf-date'),note:v('hf-note').trim()}); }
@@ -2686,10 +2797,10 @@ function renderLostForm(){
     <div class="photo-pick"><label class="avatar big" for="lf-photo"><span id="lf-prev">${lostPhoto?`<img src="${lostPhoto}" alt="">`:'+'}</span></label><input type="file" id="lf-photo" accept="image/*" hidden><span class="help">${T('lostPhoto')}</span></div>
     <div class="field"><label class="lbl" for="lf-desc">${T('lostDesc')}</label><textarea id="lf-desc" placeholder="${T('lostDescEx')}">${esc(l.desc||'')}</textarea></div>
     <div class="field"><label class="lbl" for="lf-date">${T('lostDate')}</label><input type="date" id="lf-date" value="${l.date||todayISO()}"></div>
-    <div class="row2"><div class="field"><label class="lbl" for="lf-country">${T('country')}</label><select id="lf-country" class="cty"></select></div><div class="field"><label class="lbl" for="lf-zip">${T('zip')}</label><input type="text" id="lf-zip" inputmode="numeric" maxlength="5" value="${esc(l.zip||p.zip||'')}"></div></div>
+    <div class="row2"><div class="field"><label class="lbl" for="lf-country">${T('country')}</label><select id="lf-country" class="cty"></select></div><div class="field"><label class="lbl" for="lf-zip">${T('lostZipL')}</label><input type="text" id="lf-zip" inputmode="numeric" maxlength="5" value="${esc(l.zip||p.zip||'')}"></div></div>
     <div class="field"><label class="lbl" for="lf-place">${T('lostPlace')}</label><input type="text" id="lf-place" placeholder="${T('lostPlaceEx')}" value="${esc(l.place||'')}"></div>
     <div class="field"><label class="lbl" for="lf-tel">${T('lostTel')}</label><input type="tel" id="lf-tel" inputmode="tel" value="${esc(l.tel||'')}"></div>
-    <div class="lost-alert"><span class="lost-alert-ic">🔔</span><span class="lost-alert-t"><strong>${T('lostAlertT')}</strong><span class="soon">${T('soon')}</span><small>${T('lostAlertP')}</small></span></div>
+    <label class="lost-alert la-check"><input type="checkbox" id="lf-alert" ${l.alert===false?'':'checked'}><span class="lost-alert-ic">🔔</span><span class="lost-alert-t"><strong>${T('lostAlertT2')}</strong><small>${T('lostAlertP2')}</small></span></label>
     <p class="err" id="lf-err"></p>
     <button class="btn btn-lost-full" type="submit">${T('lostGo')}</button>
   </form>`;
@@ -2697,22 +2808,59 @@ function renderLostForm(){
   $('#lf-photo').onchange=e=>{ const f=e.target.files[0]; if(!f) return; const r=new FileReader(); r.onload=()=>{ const im=new Image(); im.onload=()=>{ const S=640,cv=document.createElement('canvas'); cv.width=cv.height=S; const m=Math.min(im.width,im.height); const cx=cv.getContext('2d'); cx.fillStyle='#F7E9D7'; cx.fillRect(0,0,S,S); cx.drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,S,S); lostPhoto=cv.toDataURL('image/jpeg',.8); $('#lf-prev').innerHTML=`<img src="${lostPhoto}" alt="">`; }; im.src=r.result; }; r.readAsDataURL(f); };
   $('#lostForm').onsubmit=e=>{ e.preventDefault(); const g=id=>$('#'+id).value.trim(), zip=g('lf-zip');
     if(!g('lf-desc')||!/^\d{4,5}$/.test(zip)){ $('#lf-err').textContent=T('lostErr'); return; }
-    d.lost={active:true,desc:g('lf-desc'),date:g('lf-date')||todayISO(),country:$('#lf-country').value,zip,place:g('lf-place'),tel:g('lf-tel'),photo:lostPhoto};
-    if(!saveDogs()){ d.lost.photo=d.photo||''; saveDogs(); } renderPoster(); window.scrollTo(0,0); };
+    const was=d.lost&&d.lost.active&&d.lost.sentZip, wasId=d.lost&&d.lost.active&&d.lost.alertId;
+    d.lost={active:true,desc:g('lf-desc'),date:g('lf-date')||todayISO(),country:$('#lf-country').value,zip,place:g('lf-place'),tel:g('lf-tel'),photo:lostPhoto,alert:$('#lf-alert').checked,sentZip:was||'',alertId:wasId||''};
+    if(!saveDogs()){ d.lost.photo=d.photo||''; saveDogs(); } renderPoster(); window.scrollTo(0,0);
+    if(d.lost.alert&&d.lost.sentZip!==zip) sendLostAlert(d); };
 }
+/* Alerte : enregistrée dans Supabase (table lost_alerts) ; une fonction Supabase envoie la notification
+   UNIQUEMENT aux utilisateurs dont le code postal du profil = code postal où le chien a été perdu, et qui ont allumé « Alertes chien perdu ». */
+async function sendLostAlert(d){ const l=d.lost; if(!l||!l.active) return;
+  if(!sb||!sbUser){ toast(T('lostAlertLogin')); return; }
+  if(!/^\d{4,5}$/.test(String(l.zip||''))){ toast(T('lostAlertZip')); return; }
+  try{
+    if(l.alertId){ await sb.from('lost_alerts').update({active:false}).eq('id',l.alertId); l.alertId=''; } /* l'ancienne alerte (autre code postal) s'arrête */
+    let photo=null;
+    if(l.photo&&/^data:image\//.test(l.photo)){ try{ const blob=await (await fetch(l.photo)).blob(); const path=sbUser.id+'/'+Date.now().toString(36)+Math.random().toString(36).slice(2,8)+'.jpg';
+      const up=await sb.storage.from('perdus').upload(path,blob,{contentType:blob.type||'image/jpeg',upsert:false}); if(!up.error) photo=sb.storage.from('perdus').getPublicUrl(path).data.publicUrl; }catch(e){} }
+    else if(l.photo&&/^https:\/\//.test(l.photo)) photo=l.photo;
+    const r=await sb.from('lost_alerts').insert({dog_name:String(d.name||'').slice(0,60),breed:(breedName(d.breed)||'').slice(0,80)||null,country:l.country||'BE',zip:l.zip,place:(l.place||'').slice(0,120)||null,lost_on:l.date||todayISO(),description:(l.desc||'').slice(0,600)||null,tel:(l.tel||'').slice(0,30)||null,photo}).select('id').single();
+    if(r.error){ toast(T(/24/.test(r.error.message||'')?'lostAlertMany':'lostAlertErr')); return; }
+    l.alertId=r.data.id;
+    const tok=(await sb.auth.getSession()).data.session?.access_token||'';
+    await fetch(SB_URL+'/functions/v1/notifications?action=lost',{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+tok,'Content-Type':'application/json'},body:JSON.stringify({id:l.alertId})}).catch(()=>{});
+    l.sentZip=l.zip; saveDogs(); toast(T('lostAlertOk').replace('{zip}',l.zip)); if($('#lostBody')&&$('#lp-alert')) renderPoster(); }
+  catch(e){ toast(T('lostAlertErr')); } }
+async function openPerdu(id){
+  show('perdu'); const out=$('#perduBody'); out.innerHTML=`<div class="bq-load" role="status"><span class="bq-spin" aria-hidden="true"></span><span>${T('pdLoading')}</span></div>`;
+  let a=null;
+  try{ const r=await fetch(SB_URL+'/rest/v1/lost_alerts?id=eq.'+encodeURIComponent(id)+'&select=id,dog_name,breed,country,zip,place,lost_on,description,tel,photo',{headers:{apikey:SB_KEY}}); if(!r.ok) throw 0; a=(await r.json())[0]||null; }
+  catch(e){ out.innerHTML=`<div class="bq-errbox" role="alert"><p>${T('pdErr')}</p><button type="button" class="btn btn-soft" id="pd-retry">${T('bqRetry')}</button></div>`; $('#pd-retry').onclick=()=>openPerdu(id); return; }
+  if(!a){ out.innerHTML=`<h1 class="pg-title">${T('pdGoneT')}</h1><p class="lead">${T('pdGoneP')}</p><button type="button" class="btn btn-dark" id="pd-home">${T('pdHome')}</button>`; $('#pd-home').onclick=leavePerdu; return; }
+  const d={name:a.dog_name,breed:a.breed||'',sex:'',birth:'',lost:{active:true,photo:a.photo||'',date:a.lost_on,zip:a.zip,place:a.place||'',desc:a.description||'',tel:a.tel||''}};
+  const tel=String(a.tel||'').replace(/[^0-9+]/g,'');
+  out.innerHTML=`<h1 class="pg-title">${T('pdT').replace('{zip}',esc(a.zip))}</h1><p class="lead lost-lead">${T('pdP')}</p>${posterHTML(d)}
+   <div class="stack-s" style="margin-top:14px">${tel?`<a class="btn btn-lost-full" href="tel:${tel}">📞 ${T('pdCall')}</a>`:''}<button type="button" class="btn btn-soft" id="pd-share">📤 ${T('lostShare')}</button></div>`;
+  $('#pd-share').onclick=async()=>{ const url=location.origin+location.pathname+'?perdu='+a.id, text=T('lostShareTxt').replace('{name}',a.dog_name).replace('{zip}',a.zip);
+    try{ if(navigator.share){ await navigator.share({title:T('lostPosterH'),text,url}); return; } }catch(e){ if(e&&e.name==='AbortError') return; }
+    sharePoster(d); };
+}
+function leavePerdu(){ try{ history.replaceState(null,'',location.pathname); }catch(e){} if(profile) goHome(); else show('welcome'); }
+async function stopLostAlert(d){ try{ if(sb&&sbUser&&d.lost&&d.lost.alertId) await sb.from('lost_alerts').update({active:false}).eq('id',d.lost.alertId); }catch(e){} }
 function posterHTML(d){ const l=d.lost, info=[breedName(d.breed),d.sex?T(d.sex==='m'?'male':'female'):'',ageTxt(d.birth)].filter(Boolean).join(' · ');
   return `<div class="poster"><div class="poster-h">${T('lostPosterH')}</div>${l.photo?`<img class="poster-img" src="${l.photo}" alt="">`:`<div class="poster-img poster-noimg">🐾</div>`}<div class="poster-b"><p class="poster-n">${esc(d.name)}</p>${info?`<p class="poster-i">${esc(info)}</p>`:''}<p class="poster-w">📍 ${T('lostOn')} ${fmtD(l.date)} · ${esc(l.zip)}${l.place?' · '+esc(l.place):''}</p><p class="poster-d">${esc(l.desc)}</p>${l.tel?`<p class="poster-t">📞 ${esc(l.tel)}</p>`:''}</div><div class="poster-f">Swouf · ${T('slogan2')}</div></div>`; }
 function renderPoster(){
   const d=dogs[lostIdx];
   $('#lostBody').innerHTML=`<h1 class="pg-title">${T('lostPosterT')}</h1><p class="lead lost-lead">${T('lostPosterP')}</p>${posterHTML(d)}
    <div class="stack-s" style="margin-top:14px"><button type="button" class="btn btn-lost-full" id="lp-share">📤 ${T('lostShare')}</button><button type="button" class="btn btn-soft" id="lp-edit">✏️ ${T('lostEdit')}</button></div>
-   <div class="lost-alert" style="margin-top:14px"><span class="lost-alert-ic">🔔</span><span class="lost-alert-t"><strong>${T('lostAlertT')}</strong><span class="soon">${T('soon')}</span><small>${T('lostAlertP')}</small></span></div>
+   <div class="lost-alert${d.lost.sentZip?' la-sent':''}" style="margin-top:14px"><span class="lost-alert-ic">${d.lost.sentZip?'✅':'🔔'}</span><span class="lost-alert-t"><strong>${d.lost.sentZip?T('lostAlertSent').replace('{zip}',esc(d.lost.sentZip)):T('lostAlertT2')}</strong><small>${T(d.lost.sentZip?'lostAlertSentP':'lostAlertP2')}</small></span>${d.lost.sentZip?'':`<button type="button" class="btn btn-lost-full la-go" id="lp-alert">${T('lostAlertGo').replace('{zip}',esc(d.lost.zip))}</button>`}</div>
    <div class="panel" style="margin-top:14px"><h3>${T('lostTipsT')}</h3><ul class="nn-list">${['lostTip1','lostTip2','lostTip3','lostTip4','lostTip5'].map(k=>`<li>${T(k)}</li>`).join('')}</ul><button type="button" class="btn btn-soft" id="lp-vets" style="margin-top:10px">🩺 ${T('vtFind')}</button></div>
    <button type="button" class="btn btn-found" id="lp-found">🎉 ${T('lostFound').replace('{name}',esc(d.name))}</button>`;
   $('#lp-edit').onclick=()=>{ renderLostForm(); window.scrollTo(0,0); };
   $('#lp-vets').onclick=openVets;
   $('#lp-share').onclick=()=>sharePoster(d);
-  $('#lp-found').onclick=()=>askConfirm(T('lostFoundQ').replace('{name}',d.name),()=>{ d.lost.active=false; saveDogs(); renderDogPage(); show('dogpage'); toast(T('lostFoundOk')); },T('yes')); $('#askc-yes').classList.replace('btn-danger','btn-dark');
+  if($('#lp-alert')) $('#lp-alert').onclick=()=>{ d.lost.alert=true; saveDogs(); sendLostAlert(d); };
+  $('#lp-found').onclick=()=>askConfirm(T('lostFoundQ').replace('{name}',d.name),()=>{ d.lost.active=false; saveDogs(); stopLostAlert(d); renderDogPage(); show('dogpage'); toast(T('lostFoundOk')); },T('yes')); $('#askc-yes').classList.replace('btn-danger','btn-dark');
 }
 /* affiche en image (1080×1350, format Instagram) */
 function posterCanvas(d){ return new Promise(res=>{
@@ -2731,7 +2879,7 @@ function posterCanvas(d){ return new Promise(res=>{
     if(l.tel){ g.fillStyle='#2A1E18'; g.fillRect(140,H-190,W-280,96); g.fillStyle='#fff'; g.font=F(700,54); g.fillText('📞 '+l.tel,W/2,H-125); }
     g.font=N(700,28); g.fillStyle='#6B5549'; g.fillText('Swouf · '+T('slogan2'),W/2,H-40);
     c.toBlob(b=>res(b),'image/png'); };
-  if(l.photo){ const im=new Image(); im.onload=()=>draw(im); im.onerror=()=>draw(null); im.src=l.photo; } else draw(null); }); }
+  if(l.photo){ const im=new Image(); if(/^https?:/.test(l.photo)) im.crossOrigin='anonymous'; im.onload=()=>draw(im); im.onerror=()=>draw(null); im.src=l.photo; } else draw(null); }); }
 async function sharePoster(d){
   const blob=await posterCanvas(d); if(!blob) return; const name=`chien-perdu-${(d.name||'swouf').toLowerCase().replace(/[^a-z0-9]+/g,'-')}.png`;
   const file=new File([blob],name,{type:'image/png'}), text=T('lostShareTxt').replace('{name}',d.name).replace('{zip}',d.lost.zip);
@@ -2756,15 +2904,16 @@ function openVets(){ const w=profile||quizInfo||{};
   $('#vets').classList.remove('fr-soon-on'); vtZip=(w.country==='BE'&&w.zip)?w.zip:(vtZip||''); $('#vt-zip').value=vtZip; vtShown=12; renderVets(); show('vets'); loadVetsExtra(); }
 function zipLL(z){ const n=parseInt(z,10); if(isNaN(n)) return null; if(GEO.be[n]) return GEO.be[n]; let best=null,d=1e9; for(const k in GEO.be){ const dd=Math.abs(k-n); if(dd<d){d=dd;best=GEO.be[k];} } return d<=60?best:null; }
 function renderVets(){
-  const z=($('#vt-zip').value||'').replace(/\s/g,''), out=$('#vtBody');
-  if(!/^\d{4}$/.test(z)){ out.innerHTML=`<p class="hs-empty">${T('vtNeed')}</p>`; return; }
-  const ll=zipLL(z); if(!ll){ out.innerHTML=`<p class="hs-empty">${T('vtNeed')}</p>`; return; }
-  const n=parseInt(z,10), wal=(n>=1300&&n<=1499)||(n>=4000&&n<=7999);
-  const list=VETS.concat(VETS_EXTRA).map(v=>({v,d:km(ll,[v[7],v[8]])})).sort((a,b)=>a.d-b.d);
+  const z=($('#vt-zip').value||'').replace(/\s/g,''), out=$('#vtBody'), words=vqNorm(($('#vt-name')||{}).value||'').split(/\s+/).filter(Boolean);
+  const ll=/^\d{4}$/.test(z)?zipLL(z):null;
+  if(!ll&&!words.length){ out.innerHTML=`<p class="hs-empty">${T('vtNeed')}</p>`; return; }
+  const n=parseInt(z,10), wal=!ll||(n>=1300&&n<=1499)||(n>=4000&&n<=7999);
+  const list=VETS.concat(VETS_EXTRA).filter(v=>!words.length||words.every(w=>vqNorm([v[0],v[1],v[5]].join(' ')).includes(w))).map(v=>({v,d:ll?km(ll,[v[7],v[8]]):null})).sort((a,b)=>ll?a.d-b.d:String(a.v[0]).localeCompare(String(b.v[0])));
   let x=wal?'':`<p class="hs-tip">${T('vtOnlyWal')}</p>`;
-  x+=`<p class="hs-empty" style="margin:4px 0 10px">${T('vtNear').replace('{zip}',esc(z))}</p><div class="vt-grid">`+list.slice(0,vtShown).map(({v,d})=>{ const tel=(v[2].split('/')[0]||'').replace(/[^0-9+]/g,''), web=v[3]?(v[3].startsWith('http')?v[3]:'https://'+v[3]):'';
+  if(!list.length){ out.innerHTML=x+`<p class="hs-empty">${T('vtNoMatch')}</p>`; return; }
+  x+=`<p class="hs-empty" style="margin:4px 0 10px">${words.length?T('vtFound').replace('{n}',list.length):T('vtNear').replace('{zip}',esc(z))}</p><div class="vt-grid">`+list.slice(0,vtShown).map(({v,d})=>{ const tel=(v[2].split('/')[0]||'').replace(/[^0-9+]/g,''), web=v[3]?(v[3].startsWith('http')?v[3]:'https://'+v[3]):'';
     const maps=`https://www.google.com/maps/search/?api=1&query=${v[7]},${v[8]}`;
-    return `<div class="vt-card"><strong class="vt-n">${esc(v[0]||T('vtNoName'))}</strong><span class="vt-l">${esc(v[5]||v[6])} · ${Math.max(1,Math.round(d))} km</span><span class="vt-a">${esc(v[1])}</span><div class="vt-b">${tel?`<a href="tel:${tel}" aria-label="${T('vtCall')}">📞</a>`:''}${web?`<a href="${esc(web)}" target="_blank" rel="noopener" aria-label="${T('vtWeb')}">🌐</a>`:''}<a href="${maps}" target="_blank" rel="noopener" aria-label="${T('vtMap')}">📍</a></div></div>`; }).join('')+`</div>`;
+    return `<div class="vt-card"><strong class="vt-n">${esc(v[0]||T('vtNoName'))}</strong><span class="vt-l">${esc(v[5]||v[6])}${d!=null?' · '+Math.max(1,Math.round(d))+' km':''}</span><span class="vt-a">${esc(v[1])}</span><div class="vt-b">${tel?`<a href="tel:${tel}" aria-label="${T('vtCall')}">📞</a>`:''}${web?`<a href="${esc(web)}" target="_blank" rel="noopener" aria-label="${T('vtWeb')}">🌐</a>`:''}<a href="${maps}" target="_blank" rel="noopener" aria-label="${T('vtMap')}">📍</a></div></div>`; }).join('')+`</div>`;
   if(vtShown<list.length && vtShown<60) x+=`<button type="button" class="btn btn-soft" id="vt-more" style="margin-top:12px">${T('vtMore')}</button>`;
   x+=`<p class="note" style="margin-top:12px">${T('vtSrc')}</p>`;
   out.innerHTML=x; if($('#vt-more')) $('#vt-more').onclick=()=>{ vtShown+=12; renderVets(); };
@@ -2814,6 +2963,11 @@ function ageTxt(b){ if(!b) return ''; const d=new Date(b), n=new Date(); let m=(
 const breedName=v=> v==='__x' ? T('dfCross') : (BREEDS.find(b=>b.n.fr===v) ? L(BREEDS.find(b=>b.n.fr===v).n) : (v||''));
 function renderDash(){
   $('#d-hello').textContent = T('hiName').replace('{name}', profile&&profile.name ? profile.name : '');
+  /* carnet sans compte : on propose de le sauvegarder en ligne (rien n'est perdu) */
+  const ds=$('#d-save'), needSave=!!profile&&!sbUser&&authReady;
+  if(ds){ ds.classList.toggle('hidden',!needSave); if(needSave){ const nm=(dogs[selDog]||dogs[0]||{}).name;
+    ds.innerHTML=`<div class="save-nudge"><span class="sn-ic" aria-hidden="true">☁️</span><div class="sn-t"><strong>${nm?T('snT').replace('{name}',esc(nm)):T('snT0')}</strong><small>${T('snP')}</small></div><button type="button" class="btn btn-dark sn-go" id="d-save-go">${T('snGo')}</button></div>`;
+    $('#d-save-go').onclick=()=>openLogin('up'); } }
   if(selDog>=dogs.length) selDog=0;
   $('#dogRow').innerHTML = dogs.map((d,i)=>`<button type="button" class="dog-pill ${i===selDog?'sel':''}" data-sel="${i}">${avatarHTML(d)}<span>${esc(d.name)}</span></button>`).join('')
     + `<button type="button" class="dog-pill addp ${petsFull()?'locked':''}" id="dr-add"><span class="avatar add">${ICON_PLUS}</span><span>${T('add')}</span>${petsFull()?`<span class="soon">${T('soon')}</span>`:''}</button>`;
@@ -3133,7 +3287,7 @@ function card(m,i){
 const notNowCase=a=>!!a&&a[15]===true&&a[16]===false&&a[17]===false&&a[2]===false;
 function renderResults(){
   const v=view, fl=v.flags, moreL=v.top.slice(3).concat(v.more);
-  $('#r-join').textContent=T('rJoin'); $('#r-join').classList.toggle('hidden',!!profile); /* seulement pour les visiteurs sans compte */
+  $('#r-join').textContent='🩺 '+T('rcGo'); $('#r-join').classList.toggle('hidden',!!(profile&&dogs.length)); /* seulement pour ceux qui n'ont pas encore de carnet */
   $('#r-title').textContent = who()&&who().name ? T('rTitle').replace('{name}',who().name) : T('rTitle0');
   $('#newsBox').classList.toggle('done',!!store.get('swouf-news',''));
   $('#newsBox p[data-i18n="nwP"]').textContent=T(store.get('swouf-news','')?'nwDone':'nwP');
@@ -3595,7 +3749,32 @@ $('#w-res').onclick=()=>{ renderHistory(); show('history'); };
 $('#w-dog').onclick=()=>{ if(profile) goHome(); else { editing=false; fillForm(); show('signup'); } };
 $('#w-cat').onclick=()=>{ if(profile){ if(!petsFull()) openDogForm(-1,'cat'); else goHome(); } else { wantCat=true; editing=false; fillForm(); show('signup'); } };
 let wantCat=false;
-$('#g-skip').onclick=()=>{ skipCloud=true; renderCloudUI(); };
+/* ---- compte avec e-mail + mot de passe (Supabase) ---- */
+let emMode='up';
+function emSetMode(m){ emMode=m; $('#em-t').textContent=T(m==='up'?'emTUp':m==='in'?'emTIn':'emTReset'); $('#em-go').textContent=T(m==='up'?'emGoUp':m==='in'?'emGoIn':'emGoReset');
+  $('#em-switch').textContent=T(m==='up'?'emToIn':'emToUp'); $('#em-forgot').classList.toggle('hidden',m!=='in'); $('#em-passf').classList.toggle('hidden',m==='reset'); $('#em-passh').classList.toggle('hidden',m!=='up');
+  $('#em-pass').autocomplete=m==='up'?'new-password':'current-password'; $('#em-err').textContent=''; $('#em-ok').classList.add('hidden'); }
+$('#em-switch').onclick=()=>emSetMode(emMode==='up'?'in':'up');
+$('#em-forgot').onclick=()=>emSetMode('reset');
+$('#emForm').onsubmit=async e=>{ e.preventDefault(); const mail=$('#em-mail').value.trim().toLowerCase(), pass=$('#em-pass').value, err=$('#em-err'), ok=$('#em-ok'); err.textContent=''; ok.classList.add('hidden');
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail)){ err.textContent=T('errEmail'); $('#em-mail').focus(); return; }
+  if(emMode!=='reset'&&pass.length<8){ err.textContent=T('emPassShort'); $('#em-pass').focus(); return; }
+  if(!sb){ toast(T('gOffline')); return; }
+  const back=location.origin+location.pathname; store.set('swouf-auth-return', curScreen); $('#em-go').disabled=true;
+  try{
+    if(emMode==='up'){ const r=await sb.auth.signUp({email:mail,password:pass,options:{emailRedirectTo:back}});
+      if(r.error){ if(/registered|exists/i.test(r.error.message)){ emSetMode('in'); $('#em-err').textContent=T('emExists'); } else err.textContent=T('emErr'); }
+      else if(!r.data.session){ emSetMode('in'); $('#em-pass').value=''; ok.textContent=T('emCheck').replace('{email}',mail); ok.classList.remove('hidden'); } }
+    else if(emMode==='in'){ const r=await sb.auth.signInWithPassword({email:mail,password:pass});
+      if(r.error) err.textContent=T(/confirm/i.test(r.error.message)?'emNotConfirmed':'emBad'); }
+    else { const r=await sb.auth.resetPasswordForEmail(mail,{redirectTo:back});
+      if(r.error) err.textContent=T('emErr'); else { ok.textContent=T('emResetSent').replace('{email}',mail); ok.classList.remove('hidden'); } }
+  }catch(x){ err.textContent=T('emErr'); }
+  $('#em-go').disabled=false; };
+/* retour du lien « mot de passe oublié » : choisir un nouveau mot de passe */
+function askNewPass(){ ebSheet(`<form id="npForm" novalidate><h2>${T('npT')}</h2><div class="field"><label class="lbl" for="np-pass">${T('emPass')}</label><input type="password" id="np-pass" autocomplete="new-password" minlength="8"><p class="help">${T('emPassH')}</p></div><p class="err" id="np-err"></p><button type="submit" class="btn btn-dark">${T('npGo')}</button></form>`);
+  $('#npForm').onsubmit=async ev=>{ ev.preventDefault(); const p=$('#np-pass').value; if(p.length<8){ $('#np-err').textContent=T('emPassShort'); return; }
+    const r=await sb.auth.updateUser({password:p}); if(r.error){ $('#np-err').textContent=T('emErr'); return; } $('#ebSheet').classList.add('hidden'); toast(T('npDone')); }; }
 document.querySelectorAll('[data-glogin]').forEach(b=>b.onclick=googleLogin);
 $('#w-login').onclick=()=>{ if(profile) goHome(); else { editing=false; fillForm(); show('signup'); } };
 document.querySelectorAll('[data-back]').forEach(b=>b.onclick=goBack);
@@ -3605,6 +3784,8 @@ $('#dogs-add').onclick=addPet;
 $('#d-test').onclick=()=>show('tuto');
 $('#d-vets').onclick=openVets;
 $('#vtForm').addEventListener('submit',e=>{ e.preventDefault(); vtZip=$('#vt-zip').value.replace(/\s/g,''); vtShown=12; renderVets(); });
+$('#vt-name').addEventListener('input',()=>{ vtShown=12; renderVets(); });
+$('#vt-nameopen').onclick=()=>{ const box=$('#vt-namebox'), open=box.classList.toggle('hidden')===false; $('#vt-nameopen').setAttribute('aria-expanded',open); if(open) $('#vt-name').focus(); else { $('#vt-name').value=''; renderVets(); } };
 $('#d-results').onclick=()=>{ if(!history.length) return toast(T('noRes')); renderHistory(); show('history'); };
 $('#d-refuges').onclick=openRefuges;
 $('#d-ebooks').onclick=()=>{ renderEbooks(); show('ebooks'); };
@@ -3668,7 +3849,7 @@ function renderShops(){ const out=$('#bqBody'); if(!out) return;
   const n=list.length;
   out.innerHTML=`<div class="bq-head"><h2 class="sec-title">${T('bqNear')}</h2><span class="bq-count">${(LANG==='fr'?n<2:n===1)?T('bqN1').replace('{n}',n):T('bqNn').replace('{n}',n)}</span></div>`
     +(n?`<div class="bq-list">${list.map(({s})=>{ const cats=(s.categories||[]).filter(c=>BQ_CATS.includes(c));
-      return `<button type="button" class="bq-card" data-bq="${esc(s.id)}"><span class="bq-ph">${s.photo_principale?`<img src="${esc(bqImg(s.photo_principale))}" alt="" loading="lazy">`:BQ_IC.img}</span><span class="bq-ci"><strong class="bq-n">${esc(s.nom)}</strong><span class="bq-l">${esc(s.physique?s.ville:(s.zone_livraison||T('bqOnline')))}</span><span class="bq-badges">${bqBadges(s,false)}</span>${cats.length?`<span class="bq-cats">${cats.map(c=>esc(bqCat(c))).join(' · ')}</span>`:''}</span></button>`; }).join('')}</div>`
+      return `<button type="button" class="bq-card" data-bq="${esc(s.id)}">${s.logo?`<span class="bq-ph bq-ph-logo"><img src="${esc(bqImg(s.logo))}" alt="" loading="lazy"></span>`:s.photo_principale?`<span class="bq-ph"><img src="${esc(bqImg(s.photo_principale))}" alt="" loading="lazy"></span>`:`<span class="bq-ph bq-ph-ini" aria-hidden="true">${esc(String(s.nom||'?').trim().charAt(0).toUpperCase())}</span>`}<span class="bq-ci"><strong class="bq-n">${esc(s.nom)}</strong><span class="bq-l">${esc(s.physique?s.ville:(s.zone_livraison||T('bqOnline')))}</span><span class="bq-badges">${bqBadges(s,false)}</span>${cats.length?`<span class="bq-cats">${cats.map(c=>esc(bqCat(c))).join(' · ')}</span>`:''}</span></button>`; }).join('')}</div>`
       :`<p class="hs-empty">${T('bqNone')}</p>`);
   out.querySelectorAll('[data-bq]').forEach(b=>b.onclick=()=>{ const s=BQ.find(x=>x.id===b.dataset.bq); if(s) shopOpen(s); });
 }
@@ -3697,6 +3878,7 @@ function shopOpen(s,apercu){ if(!s) return;
   else show('shop');
 }
 $('#d-shop').onclick=openShops;
+$('#pd-back').onclick=leavePerdu;
 $('#bq-q').addEventListener('input',renderShops);
 $('#bq-zip').addEventListener('input',renderShops);
 ['bf-phys','bf-online','bf-dog','bf-cat'].forEach(id=>$('#'+id).addEventListener('change',renderShops));
@@ -3709,7 +3891,8 @@ $('#btnYes').onclick=()=>QUESTIONS[idx].multi||answer(true,document.querySelecto
 $('#btnNo').onclick=()=>QUESTIONS[idx].multi||answer(false,document.querySelector('.card:not(.behind)'));
 $('#skip').onclick=()=>answer(null,null);
 $('#back').onclick=back; $('#quit').onclick=()=>show('tuto'); $('#restart').onclick=()=>show('tuto');
-$('#r-join').onclick=()=>{ if(profile) goHome(); else { editing=false; fillForm(); show('signup'); } };
+$('#r-join').onclick=()=>{ if(!profile){ wantDog=true; store.set('swouf-want-dog',true); editing=false; fillForm(); show('signup'); return; } if(!dogs.length){ openDogForm(-1,'dog'); return; } goHome(); };
+let wantDog=false;
 $('#share').onclick=shareStory;
 document.addEventListener('keydown',e=>{ if($('#quiz').classList.contains('hidden')) return; if(e.target.closest('input,textarea,select')) return; if(QUESTIONS[idx]&&QUESTIONS[idx].multi) return;
   if(e.key==='ArrowRight') answer(true,document.querySelector('.card:not(.behind)'));
@@ -3728,14 +3911,16 @@ const SB_URL='https://wfwjrgwgtyiiavpsycns.supabase.co', SB_KEY='sb_publishable_
   const ua=navigator.userAgent||'', source=/Instagram/.test(ua)?'instagram':/FBAN|FBAV/.test(ua)?'facebook':'autre';
   fetch(SB_URL+'/rest/v1/visites',{method:'POST',keepalive:true,headers:{apikey:SB_KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({source})}).catch(()=>{});
 }catch(e){} })();
-let sb=null, sbUser=null, cloudPulled=false, cloudBusy=false, cloudAgain=false, cloudT=null, skipCloud=false;
+let authReady=false, sb=null, sbUser=null, cloudPulled=false, cloudBusy=false, cloudAgain=false, cloudT=null, skipCloud=false;
 function cloudInit(){
   try{ if(!window.supabase||!window.supabase.createClient) return; sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{flowType:'implicit',persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storageKey:'swouf-auth'}}); }catch(e){ sb=null; return; }
-  sb.auth.onAuthStateChange((ev,session)=>{ const u=session&&session.user, before=sbUser&&sbUser.id; sbUser=u||null;
+  sb.auth.onAuthStateChange((ev,session)=>{ const u=session&&session.user, before=sbUser&&sbUser.id; sbUser=u||null; if(ev==='PASSWORD_RECOVERY') setTimeout(askNewPass,300);
     if(u&&before!==u.id){ cloudPulled=false; setTimeout(()=>cloudPull(ev==='SIGNED_IN'),0); }
     if(!u){ cloudPulled=false; }
+    const first=!authReady; authReady=true; if(first&&curScreen==='dash'&&profile) renderDash();
     renderCloudUI(); });
 }
+function openLogin(m){ editing=false; fillForm(); show('signup'); renderCloudUI(); emSetMode(m||'up'); }
 function googleLogin(){
   if(!sb){ toast(T('gOffline')); return; }
   store.set('swouf-auth-return', curScreen);
@@ -3750,10 +3935,11 @@ async function cloudPull(fresh){
     const [pr,dr]=await Promise.all([sb.from('profiles').select('*').eq('id',sbUser.id).maybeSingle(), sb.from('dogs').select('id,data,position').order('position')]);
     if(pr.error||dr.error){ toast(T('gErr')); return; }
     const server=(dr.data||[]).map(r=>Object.assign({},r.data,{sid:r.id}));
-    const localNew=(dogs||[]).filter(d=>!d.sid);
+    const dk=d=>[d.kind||'dog',String(d.name||'').trim().toLowerCase(),d.breed||'',d.birth||''].join('|');
+    const localNew=(dogs||[]).filter(d=>!d.sid&&!server.some(x=>(d.chip&&x.chip===d.chip)||dk(x)===dk(d)));
     dogs=server.concat(localNew); localStorage.setItem('swouf-dogs',JSON.stringify(dogs));
     const prof=pr.data;
-    if(prof){ profile=Object.assign({},profile||{},{name:prof.name||(profile&&profile.name)||gName(sbUser),email:sbUser.email,country:prof.country||'BE',zip:prof.zip||'',lang:prof.lang||LANG,consent:(profile&&profile.consent)||prof.created_at,cloud:true,notif:{r:prof.notif_reminders!==false,p:!!prof.notif_promo}}); localStorage.setItem('swoof-profile',JSON.stringify(profile)); }
+    if(prof){ profile=Object.assign({},profile||{},{name:prof.name||(profile&&profile.name)||gName(sbUser),email:sbUser.email,country:prof.country||'BE',zip:prof.zip||'',lang:prof.lang||LANG,consent:(profile&&profile.consent)||prof.created_at,cloud:true,notif:{r:prof.notif_reminders!==false,p:!!prof.notif_promo,l:prof.notif_lost!==false}}); localStorage.setItem('swoof-profile',JSON.stringify(profile)); }
     else if(profile){ profile.email=profile.email||sbUser.email; profile.cloud=true; localStorage.setItem('swoof-profile',JSON.stringify(profile)); }
     cloudPulled=true; checkVip();
     if(localNew.length||(!prof&&profile)) { await cloudPush(); if(localNew.length) toast(T('gImported')); }
@@ -3769,7 +3955,7 @@ function cloudQueue(){ if(!sb||!sbUser||!cloudPulled) return; clearTimeout(cloud
 async function cloudPush(){
   if(!sb||!sbUser) return; if(cloudBusy){ cloudAgain=true; return; } cloudBusy=true;
   try{
-    if(profile){ const nf=profile.notif||{}; await sb.from('profiles').upsert({id:sbUser.id,name:profile.name||null,country:profile.country||null,zip:profile.zip||null,lang:LANG,notif_reminders:nf.r!==false,notif_promo:!!nf.p}); }
+    if(profile){ const nf=profile.notif||{}; await sb.from('profiles').upsert({id:sbUser.id,name:profile.name||null,country:profile.country||null,zip:profile.zip||null,lang:LANG,notif_reminders:nf.r!==false,notif_promo:!!nf.p,notif_lost:nf.l!==false}); }
     for(let i=0;i<dogs.length;i++){ const d=dogs[i], data=Object.assign({},d); delete data.sid;
       if(d.sid){ await sb.from('dogs').update({data,position:i}).eq('id',d.sid); }
       else { const r=await sb.from('dogs').insert({data,position:i}).select('id').single(); if(r.data) d.sid=r.data.id; } }
@@ -3782,13 +3968,14 @@ function refreshScreen(){ if(curScreen==='dash') renderDash(); else if(curScreen
 function renderCloudUI(){
   const on=!!sbUser;
   if($('#gBox')){ $('#gBox').classList.toggle('hidden',on||editing); $('#gDone').classList.toggle('hidden',!on); if(on) $('#gDone').textContent='✅ '+T('gConnected').replace('{email}',sbUser.email||''); }
-  const f=$('#signupForm'); if(f) f.classList.toggle('hidden',!on&&!skipCloud&&!editing&&!!sb);
+  const f=$('#signupForm'); if(f) f.classList.toggle('hidden',!on&&!editing);
   const em=$('#f-email'); if(em){ if(on){ em.value=sbUser.email||em.value; em.readOnly=true; } else em.readOnly=false; }
   renderNotifUI();
   const c=$('#cloudCard'); if(!c) return;
   c.innerHTML=on?`<p class="cloud-k">☁️ ${T('gSaved')}</p><p class="cloud-m">${T('gConnected').replace('{email}',esc(sbUser.email||''))}</p><button type="button" class="btn btn-soft" id="g-logout">${T('gLogout')}</button>`
-    :`<p class="cloud-k">☁️ ${T('gSaveT')}</p><p class="cloud-m">${T('gSaveP')}</p><button type="button" class="g-btn" data-glogin>`+"<svg class=\"g-logo\" viewBox=\"0 0 48 48\" aria-hidden=\"true\"><path fill=\"#FFC107\" d=\"M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.3-.4-3.5z\"/><path fill=\"#FF3D00\" d=\"M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z\"/><path fill=\"#4CAF50\" d=\"M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z\"/><path fill=\"#1976D2\" d=\"M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.3-.4-3.5z\"/></svg>"+`<span>${T('gBtn')}</span></button>`;
+    :`<p class="cloud-k">☁️ ${T('gSaveT')}</p><p class="cloud-m">${T('gSaveP')}</p><button type="button" class="g-btn" data-glogin>`+"<svg class=\"g-logo\" viewBox=\"0 0 48 48\" aria-hidden=\"true\"><path fill=\"#FFC107\" d=\"M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.3-.4-3.5z\"/><path fill=\"#FF3D00\" d=\"M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z\"/><path fill=\"#4CAF50\" d=\"M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z\"/><path fill=\"#1976D2\" d=\"M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.3-.4-3.5z\"/></svg>"+`<span>${T('gBtn')}</span></button><button type="button" class="btn btn-soft" id="g-email">✉️ ${T('gEmailBtn')}</button>`;
   document.querySelectorAll('[data-glogin]').forEach(b=>b.onclick=googleLogin);
+  if($('#g-email')) $('#g-email').onclick=()=>openLogin('up');
   if($('#g-logout')) $('#g-logout').onclick=()=>askConfirm(T('gLogoutQ'),async()=>{ try{ await sb.auth.signOut(); }catch(e){} ['swoof-profile','swouf-dogs','swoof-history','swouf-quizinfo','swouf-vip'].forEach(k=>store.del(k)); applyVip(false); profile=null; dogs=[]; history=[]; quizInfo=null; show('welcome'); toast(T('gLoggedOut')); },T('gLogout'));
 }
 
@@ -3835,18 +4022,19 @@ function buildPushRows(){
     reminders(d).forEach(r=>{ if(r.sec==='meds') return; const lead=r.lead||REM_DAYS;
       add(addDays(r.date,-lead),'🐾 '+d.name,T('npSoon').replace('{what}',r.txt).replace('{n}',lead).replace('{date}',fmtD(r.date)));
       add(r.date,'🐾 '+d.name,T('npToday').replace('{what}',r.txt)); });
-    h.meds.forEach(m=>{ if(!m.remind||!m.start) return; const n=Math.min(+m.days||1,60); for(let i=0;i<n;i++) add(addDays(m.start,i),'💊 '+d.name,T('npMed').replace('{what}',m.name+(m.dose?' ('+m.dose+')':''))); }); });
+    h.meds.forEach(m=>{ if(!m.remind||!m.start) return; const end=medEnd(m), n=Math.min(medTotal(m),60); /* toutes les étapes, et rien après « Arrêté plus tôt » */
+      for(let i=0;i<n;i++){ const day=addDays(m.start,i); if(day>end) break; add(day,'💊 '+d.name,T('npMed').replace('{what}',m.name+(m.dose?' ('+m.dose+')':'')+' · '+T('mf_'+medFreqOn(m,day))+(medWhen(m)?' · '+medWhen(m):''))); } }); });
   return out.slice(0,300);
 }
 async function syncReminders(){ if(!sb||!sbUser||!cloudPulled) return; try{ const rows=buildPushRows(); await sb.from('reminders').delete().eq('user_id',sbUser.id).eq('sent',false).neq('url','./admin/'); if(rows.length) await sb.from('reminders').insert(rows); }catch(e){} }
 function renderNotifUI(){
   const c=$('#notifCard'); if(!c) return; c.classList.toggle('hidden',!sbUser); if(!sbUser) return;
-  const nf=Object.assign({r:true,p:false},(profile&&profile.notif)||{}), st=pushState();
+  const nf=Object.assign({r:true,p:false,l:true},(profile&&profile.notif)||{}), st=pushState();
   const sw=(k,on,lbl,sub,dis)=>`<label class="nt-row ${dis?'dis':''}"><span class="nt-t"><strong>${lbl}</strong>${sub?`<small>${sub}</small>`:''}</span><input type="checkbox" class="nt-sw" data-np="${k}" ${on?'checked':''} ${dis?'disabled':''}></label>`;
   const status={on:`<p class="nt-ok">✅ ${T('npOnHere')}</p><button type="button" class="btn btn-soft" id="np-test">🔔 ${T('npTest')}</button>`,
     off:`<p class="help">${T('npHint')}</p>`,
     denied:`<p class="nt-warn">${T('npDeniedS')}</p>`, ios:`<p class="nt-warn">📱 ${T('npIOS')}</p>`, unsupported:`<p class="nt-warn">${T('npUnsupported')}</p>`}[st];
-  c.innerHTML=`<h2 class="idea-t">🔔 ${T('npT')}</h2>${status}<div class="nt-list">${sw('r',nf.r&&st==='on',T('npRem'),T('npRemS'))}${sw('l',false,T('npLost'),T('soon'),true)}${sw('p',nf.p&&st==='on',T('npPromo'),T('npPromoS'))}</div>`;
+  c.innerHTML=`<h2 class="idea-t">🔔 ${T('npT')}</h2>${status}<div class="nt-list">${sw('r',nf.r&&st==='on',T('npRem'),T('npRemS'))}${sw('l',nf.l!==false&&st==='on',T('npLost2'),T('npLostS').replace('{zip}',esc((profile&&profile.zip)||'—')))}${sw('p',nf.p&&st==='on',T('npPromo'),T('npPromoS'))}</div>`;
   if($('#np-test')) $('#np-test').onclick=testPush;
   /* un interrupteur suffit : s'il n'y a pas encore d'autorisation, le téléphone la demande à ce moment-là */
   c.querySelectorAll('[data-np]').forEach(i=>i.onchange=()=>{ const on=i.checked; setNotifPref(i.dataset.np,on); if(on&&pushState()!=='on') enablePush(); });
@@ -3857,6 +4045,7 @@ function renderNotifUI(){
   let l=(profile&&profile.lang)||store.get('swouf-lang',''); if(!l){ const n=(navigator.language||'fr').slice(0,2); l=['fr','en','nl'].includes(n)?n:'fr'; }
   setLang(l); goHome();
   cloudInit(); renderCloudUI();
+  const pid=new URLSearchParams(location.search).get('perdu'); if(pid&&/^[0-9a-f-]{36}$/i.test(pid)) openPerdu(pid);
 })();
 
 /* enveloppe chaque champ date dans un cadre propre (même ceux créés plus tard) */

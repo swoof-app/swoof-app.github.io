@@ -299,6 +299,13 @@ dialog h2{font-size:22px;margin-bottom:8px}
       <section class="sec"><h2 data-i18n="stRegions"></h2><div id="st-regions"></div></section>
       <p class="empty" data-i18n="stSoon"></p>
     </div>
+    <div id="tab-perdus" role="tabpanel" class="hidden">
+      <div class="sec">
+        <div class="sec-h"><h2>Chiens perdus</h2><span class="count" id="lo-count">0</span></div>
+        <p class="empty">Les alertes envoyées depuis l'app. Elles s'arrêtent quand le chien est retrouvé, ou toutes seules après 30 jours. « Retirer » arrête une alerte tout de suite (elle n'est plus visible dans l'app).</p>
+        <div class="list" id="lo-list"></div>
+      </div>
+    </div>
     <div id="tab-shops" role="tabpanel" class="hidden">
       <!-- Liste des boutiques -->
       <div id="bq-listv" class="sec">
@@ -437,7 +444,7 @@ const I18N = { fr: {
   "fAll": "Tous", "k_avis": "Avis après le test", "k_proposition": "Proposition", "k_veterinaire": "Vétérinaire à ajouter",
   "avisSummary": "{n} avis après le test · note moyenne {avg} / 5", "avisNone": "Aucun message pour l'instant.",
   "markDone": "Marquer traité", "markTodo": "Remettre à traiter", "doneTag": "traité", "races": "Races du test",
-  "avisDelQ": "Supprimer ce message ?", "avisDelP": "Il sera définitivement effacé.", "del": "Supprimer", "tabStats": "Statistiques", "tabShops": "Boutiques", "soon": "bientôt",
+  "avisDelQ": "Supprimer ce message ?", "avisDelP": "Il sera définitivement effacé.", "del": "Supprimer", "tabStats": "Statistiques", "tabShops": "Boutiques", "tabLost": "Chiens perdus", "soon": "bientôt",
   "pendingT": "En attente de validation", "activeT": "Refuges actifs", "deletionT": "Demandes de suppression", "othersT": "Refuges suspendus ou refusés",
   "noPending": "Aucune demande en attente.", "noActive": "Aucun refuge actif pour l'instant.", "noOthers": "Aucun.",
   "approval": "Agrément", "address": "Adresse", "contact": "Contact", "phone": "Téléphone", "web": "Site", "account": "Compte", "since": "Inscrit le", "askedOn": "Demandé le",
@@ -486,6 +493,7 @@ $('#logout').onclick = async () => { try{ await sb.auth.signOut(); }catch(e){} l
 const TABS = [
   {id:'refuges', label:'tabRefuges', open:()=>loadRefuges()},
   {id:'mod',     label:'tabMod',     open:()=>loadMod()},
+  {id:'perdus',  label:'tabLost',    open:()=>loadLost()},
   {id:'avis',    label:'tabAvis',    open:()=>loadAvis()},
   {id:'vets',    label:'tabVets',    open:()=>loadVets()},
   {id:'signups', label:'tabSignups', open:()=>loadSignups()},
@@ -1115,6 +1123,21 @@ function bqDelete(){
 window.bqPreviewData = () => { const v = bqValues(); return Object.assign(v, { id: bqCur ? bqCur.id : 'apercu', logo: bqSrc(bqImgs.logo) || null, photo_principale: bqSrc(bqImgs.main) || null, photos_lieu: bqImgs.pics.map(bqSrc) }); };
 function bqPreview(){ const d = $('#bqPrevDlg'); $('#bq-frame').src = '../?apercu=boutique&t=' + Date.now(); d.showModal(); }
 $('#bq-prev-close').onclick = () => { $('#bqPrevDlg').close(); $('#bq-frame').src = 'about:blank'; };
+
+/* ===== Onglet Chiens perdus ===== */
+async function loadLost(){
+  const { data, error } = await sb.from('lost_alerts').select('*').order('created_at', {ascending:false}).limit(500);
+  if(error){ console.error(error); toast(T('errLoad')); return; }
+  const rows = data || [], now = Date.now();
+  $('#lo-count').textContent = rows.filter(r => r.active && new Date(r.expires_at) > now).length;
+  $('#lo-list').innerHTML = !rows.length ? '<p class="empty">Aucune alerte pour l\'instant.</p>' : rows.map(r => {
+    const live = r.active && new Date(r.expires_at) > now;
+    const tag = live ? '<span class="tag tag-bad">Active</span>' : r.active ? '<span class="tag tag-warn">Expirée</span>' : '<span class="tag tag-good">Arrêtée</span>';
+    return `<div class="dog${live?'':' off'}"><span class="d-photo${r.photo?' has':''}" ${r.photo?`style="background-image:url('${esc(encodeURI(r.photo))}')"`:''}>🐾</span><div class="grow" style="flex:1;min-width:0"><div class="c-name">${esc(r.dog_name)} ${tag}</div><div class="c-sub">${esc(r.country)} ${esc(r.zip)}${r.place?' · '+esc(r.place):''} · perdu le ${fmtDate(r.lost_on)}</div><div class="c-sub">Alerte du ${fmtDate(r.created_at)}${r.notified_at?' · notification envoyée':''}${r.tel?' · 📞 '+esc(r.tel):''}</div></div>${live?`<button class="btn btn-danger" type="button" data-lo-off="${esc(r.id)}">Retirer</button>`:''}</div>`;
+  }).join('');
+  $('#lo-list').querySelectorAll('[data-lo-off]').forEach(b => b.onclick = () => askConfirm('Retirer cette alerte ?', 'Elle ne sera plus visible dans l\'app. Les notifications déjà reçues ne peuvent pas être reprises.', 'Retirer', async () => {
+    const { error } = await sb.from('lost_alerts').update({active:false}).eq('id', b.dataset.loOff); if(error) throw error; await loadLost(); }));
+}
 
 /* Sauvegarde : un fichier JSON téléchargé sur votre appareil */
 $('#export').onclick = async () => {
