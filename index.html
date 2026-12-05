@@ -894,7 +894,6 @@ img.emo{display:inline-block;height:1.2em;width:1.2em;vertical-align:-.22em;marg
   <section id="dash" class="screen hidden with-nav">
     <div class="hero small-hero"><div class="brand" aria-label="Swouf"><span class="logo-icon" aria-hidden="true"></span><span class="word" aria-hidden="true">Swouf</span></div><p class="slogan sm" data-i18n="slogan2"></p></div>
     <h1 class="pg-title" id="d-hello"></h1>
-    <div id="d-save" class="hidden"></div>
     <h2 class="sec-title" id="d-tribe"></h2>
     <div class="dog-row" id="dogRow"></div>
     <div id="dogCard"></div>
@@ -3025,11 +3024,6 @@ function ageTxt(b){ if(!b) return ''; const d=new Date(b), n=new Date(); let m=(
 const breedName=v=> v==='__x' ? T('dfCross') : (BREEDS.find(b=>b.n.fr===v) ? L(BREEDS.find(b=>b.n.fr===v).n) : (v||''));
 function renderDash(){
   $('#d-hello').textContent = T('hiName').replace('{name}', profile&&profile.name ? profile.name : '');
-  /* carnet sans compte : on propose de le sauvegarder en ligne (rien n'est perdu) */
-  const ds=$('#d-save'), needSave=!!profile&&!sbUser&&authReady;
-  if(ds){ ds.classList.toggle('hidden',!needSave); if(needSave){ const nm=(dogs[selDog]||dogs[0]||{}).name;
-    ds.innerHTML=`<div class="save-nudge"><span class="sn-ic" aria-hidden="true">☁️</span><div class="sn-t"><strong>${nm?T('snT').replace('{name}',esc(nm)):T('snT0')}</strong><small>${T('snP')}</small></div><button type="button" class="btn btn-dark sn-go" id="d-save-go">${T('snGo')}</button></div>`;
-    $('#d-save-go').onclick=()=>openLogin('up'); } }
   if(selDog>=dogs.length) selDog=0;
   $('#dogRow').innerHTML = dogs.map((d,i)=>`<button type="button" class="dog-pill ${i===selDog?'sel':''}" data-sel="${i}">${avatarHTML(d)}<span>${esc(d.name)}</span></button>`).join('')
     + `<button type="button" class="dog-pill addp ${petsFull()?'locked':''}" id="dr-add"><span class="avatar add">${ICON_PLUS}</span><span>${T('add')}</span>${petsFull()?`<span class="soon">${T('soon')}</span>`:''}</button>`;
