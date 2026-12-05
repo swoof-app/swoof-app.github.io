@@ -1,7 +1,7 @@
 // SWOUF – fonction « notifications » (Supabase → Edge Functions)
 // • ?action=key  : donne la clé publique à l'app
 // • ?action=test : envoie une notification test à la personne connectée
-// • ?action=send : envoie les rappels du jour (appelé chaque matin)
+// • ?action=send : envoie les rappels dont l'heure est arrivée (heure de Bruxelles ; appelé toutes les 30 minutes)
 // • ?action=lost : alerte chien perdu, envoyée UNIQUEMENT aux utilisateurs du même code postal (et du même pays)
 //                  qui ont allumé « Alertes chien perdu », jamais à l'auteur ; une seule fois par alerte
 import webpush from "npm:web-push@3.6.7";
@@ -64,8 +64,11 @@ Deno.serve(async (req) => {
   }
  
   if (action === "send") {
-    const today = new Date().toISOString().slice(0, 10);
-    const { data: rows } = await admin.from("reminders").select("*").eq("send_on", today).eq("sent", false).limit(2000);
+    // heure de Bruxelles (été comme hiver) : chaque rappel part à son heure (slot, en minutes après minuit)
+    // 480 = 8 h · 690 = 11 h 30 · 1020 = 17 h ; la fonction est lancée toutes les 30 minutes
+    const p = Object.fromEntries(new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Brussels", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(new Date()).map((x) => [x.type, x.value]));
+    const today = `${p.year}-${p.month}-${p.day}`, nowMin = Number(p.hour) * 60 + Number(p.minute);
+    const { data: rows } = await admin.from("reminders").select("*").eq("send_on", today).eq("sent", false).lte("slot", nowMin + 2).limit(2000);
     if (!rows?.length) return json({ reminders: 0, sent: 0 });
     const ids = [...new Set(rows.map((r) => r.user_id))];
     const { data: profs } = await admin.from("profiles").select("id, notif_reminders").in("id", ids);

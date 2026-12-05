@@ -4088,14 +4088,19 @@ function askNotif(k,soon,txt){ txt=txt||k; if(!sbUser||!profile) return false; c
 async function setNotifPref(k,v){ profile.notif=Object.assign({r:true,p:false},profile.notif||{}); profile.notif[k]=v; store.set('swoof-profile',profile); renderNotifUI(); }
 /* rappels calculés ici (mêmes règles que « À prévoir ») et envoyés à Supabase, qui les expédie le bon matin */
 function buildPushRows(){
-  const t=todayISO(), out=[], add=(on,title,body)=>{ if(on>t) out.push({send_on:on,title,body,url:'./'}); };
+  /* heure d'envoi (heure de Bruxelles, minutes après minuit) : 8 h par défaut, 11 h 30 pour « Midi », 17 h pour « Soir » */
+  const t=todayISO(), nd=new Date(), nowMin=nd.getHours()*60+nd.getMinutes(), out=[], add=(on,title,body,slot)=>{ slot=slot||480; if(on>t||(on===t&&slot>nowMin+5)) out.push({send_on:on,title,body,url:'./',slot}); };
   (dogs||[]).forEach(d=>{ const h=H(d);
     reminders(d).forEach(r=>{ if(r.sec==='meds') return; const lead=r.lead||REM_DAYS;
       add(addDays(r.date,-lead),'🐾 '+d.name,T('npSoon').replace('{what}',r.txt).replace('{n}',lead).replace('{date}',fmtD(r.date)));
       add(r.date,'🐾 '+d.name,T('npToday').replace('{what}',r.txt)); });
     h.meds.forEach(m=>{ if(!m.remind||!m.start) return; const end=medEnd(m), n=Math.min(medTotal(m),60); /* toutes les étapes, et rien après « Arrêté plus tôt » */
-      for(let i=0;i<n;i++){ const day=addDays(m.start,i); if(day>end) break; add(day,'💊 '+d.name,T('npMed').replace('{what}',m.name+(m.dose?' ('+m.dose+')':'')+' · '+T('mf_'+medFreqOn(m,day))+(medWhen(m)?' · '+medWhen(m):''))); } }); });
-  return out.slice(0,300);
+      const w=(m.when||[]).filter(x=>MED_WHEN.includes(x)), morn=w.filter(x=>x!=='noon'&&x!=='pm'), what=m.name+(m.dose?' ('+m.dose+')':'');
+      /* un rappel à 8 h (matin, ou aucun moment coché), un à 11 h 30 si « Midi », un à 17 h si « Soir » */
+      const slots=[]; if(!w.length||morn.length) slots.push([480,morn.map(x=>T('mw_'+x)).join(', ')]); if(w.includes('noon')) slots.push([690,T('mw_noon')]); if(w.includes('pm')) slots.push([1020,T('mw_pm')]);
+      for(let i=0;i<n;i++){ const day=addDays(m.start,i); if(day>end) break;
+        slots.forEach(([sl,lbl])=>add(day,'💊 '+d.name,T('npMed').replace('{what}',what+' · '+T('mf_'+medFreqOn(m,day))+(lbl?' · '+lbl:'')),sl)); } }); });
+  return out.slice(0,500);
 }
 async function syncReminders(){ if(!sb||!sbUser||!cloudPulled) return; try{ const rows=buildPushRows(); await sb.from('reminders').delete().eq('user_id',sbUser.id).eq('sent',false).neq('url','./admin/'); if(rows.length) await sb.from('reminders').insert(rows); }catch(e){} }
 function renderNotifUI(){
