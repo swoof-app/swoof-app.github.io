@@ -59,7 +59,7 @@ Deno.serve(async (req) => {
     const b = await req.json().catch(() => ({}));
     errors.length = 0;
     const { count } = await admin.from("push_subscriptions").select("id", { count: "exact", head: true }).eq("user_id", data.user.id);
-    const sent = await pushTo(data.user.id, { title: b.title ?? "Swouf 🐾", body: b.body ?? "Les notifications fonctionnent !", url: "./" });
+    const sent = await pushTo(data.user.id, { title: b.title ?? "Swouf", body: b.body ?? "Les notifications fonctionnent !", url: "./" });
     return json({ sent, phones: count ?? 0, errors });
   }
  
@@ -74,7 +74,7 @@ Deno.serve(async (req) => {
     const { data: profs } = await admin.from("profiles").select("id, notif_reminders").in("id", ids);
     const ok = new Set((profs ?? []).filter((p) => p.notif_reminders !== false).map((p) => p.id));
     let sent = 0;
-    for (const r of rows) if (ok.has(r.user_id)) sent += await pushTo(r.user_id, { title: r.title ?? "Swouf 🐾", body: r.body ?? "", url: r.url ?? "./" });
+    for (const r of rows) if (ok.has(r.user_id)) sent += await pushTo(r.user_id, { title: r.title ?? "Swouf", body: r.body ?? "", url: r.url ?? "./" });
     await admin.from("reminders").update({ sent: true }).in("id", rows.map((r) => r.id));
     await admin.from("reminders").delete().lt("send_on", new Date(Date.now() - 30 * 864e5).toISOString().slice(0, 10)); // ménage
     return json({ reminders: rows.length, sent });
@@ -98,9 +98,9 @@ Deno.serve(async (req) => {
     const { data: profs } = await admin.from("profiles").select("id, lang")
       .eq("country", a.country).eq("zip", a.zip).eq("notif_lost", true).neq("id", a.user_id).limit(5000);
     const txt: Record<string, { t: string; b: string }> = {
-      fr: { t: `🚨 Chien perdu au ${a.zip}`, b: "Ouvre Swouf pour voir l'annonce" },
-      en: { t: `🚨 Lost dog in ${a.zip}`, b: "Open Swouf to see the alert" },
-      nl: { t: `🚨 Hond vermist in ${a.zip}`, b: "Open Swouf om de oproep te zien" },
+      fr: { t: `Chien perdu au ${a.zip}`, b: "Ouvre Swouf pour voir l'annonce" },
+      en: { t: `Lost dog in ${a.zip}`, b: "Open Swouf to see the alert" },
+      nl: { t: `Hond vermist in ${a.zip}`, b: "Open Swouf om de oproep te zien" },
     };
     errors.length = 0;
     let sent = 0;

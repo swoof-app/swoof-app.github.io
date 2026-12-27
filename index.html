@@ -2476,6 +2476,9 @@ Object.assign(I18N.nl,{"nqYes": "Ja, laat het me weten", "nqNo": "Nee, bedankt",
 Object.assign(I18N.fr,{"emExists": "Cette adresse e-mail a déjà un compte Swouf. Connecte-toi avec ton mot de passe, ou avec Google si tu l'as créé comme ça. Tu l'as oublié ? Clique sur « Mot de passe oublié »."});
 Object.assign(I18N.en,{"emExists": "This email address already has a Swouf account. Log in with your password, or with Google if that's how you created it. Forgot it? Click \"Forgot your password?\"."});
 Object.assign(I18N.nl,{"emExists": "Dit e-mailadres heeft al een Swouf-account. Log in met je wachtwoord, of met Google als je het zo hebt aangemaakt. Vergeten? Klik op \"Wachtwoord vergeten?\"."});
+Object.assign(I18N.fr,{"atTime": "à {t}", "osBook": "Rendez-vous à prendre vers le", "osBookRem": "Prendre rendez-vous chez l'ostéopathe", "npVetAfter": "Comment s'est passé le rendez-vous ? Note ce qu'a fait le vétérinaire et le traitement à suivre de {name}."});
+Object.assign(I18N.en,{"atTime": "at {t}", "osBook": "Book an appointment around", "osBookRem": "Book an appointment with the osteopath", "npVetAfter": "How did the appointment go? Note what the vet did and {name}'s treatment to follow."});
+Object.assign(I18N.nl,{"atTime": "om {t}", "osBook": "Afspraak maken rond", "osBookRem": "Een afspraak maken bij de osteopaat", "npVetAfter": "Hoe ging de afspraak? Noteer wat de dierenarts deed en de behandeling voor {name}."});
 function setLang(l){
   LANG=l; document.documentElement.lang=l;
   document.querySelectorAll('[data-i18n]').forEach(el=>el.textContent=T(el.dataset.i18n));
@@ -2576,13 +2579,13 @@ const vaccNext=(h,kind)=>{ const l=lastOf(h.vacc.filter(v=>v.kind===kind)); retu
 const desNext=h=>h.desens.items.filter(v=>v.date>=todayISO()).sort((a,b)=>a.date.localeCompare(b.date))[0];
 const behavNext=h=>h.behav.filter(v=>v.date>=todayISO()).sort((a,b)=>a.date.localeCompare(b.date))[0];
 const groomNext=h=>h.groom.filter(v=>v.date>=todayISO()).sort((a,b)=>a.date.localeCompare(b.date))[0];
-const vetNext=h=>h.vet.filter(v=>v.date>=todayISO()).sort((a,b)=>a.date.localeCompare(b.date))[0];
+const vetNext=h=>h.vet.filter(v=>v.date>=todayISO()).sort((a,b)=>(a.date+(a.time||'')).localeCompare(b.date+(b.time||'')))[0];
 function reminders(d){
   const h=H(d), out=[], t=todayISO();
   VACC_KINDS(d).forEach(k=>{ const n=vaccNext(h,k); if(n) out.push({date:n,txt:vaccLbl(d,k),sec:'vacc',lead:30}); });
-  [['verm','hVerm'],['para','hPara'],['osteo','hOsteo']].forEach(([k,l])=>{ const n=secNext(h,k); if(n) out.push({date:n,txt:T(l),sec:k,lead:k==='osteo'?osteoLead(h,n):REM_DAYS}); });
+  [['verm','hVerm'],['para','hPara'],['osteo','osBookRem']].forEach(([k,l])=>{ const n=secNext(h,k); if(n) out.push({date:n,txt:T(l),sec:k,lead:k==='osteo'?osteoLead(h,n):REM_DAYS}); });
   const inj=desNext(h); if(inj) out.push({date:inj.date,txt:T('desensRem')+(inj.qty?' · '+inj.qty:''),sec:'allergy',lead:REM_DAYS});
-  const v=vetNext(h); if(v) out.push({date:v.date,txt:T('vetAppt')+(v.who?' · '+v.who:''),sec:'vet'});
+  const v=vetNext(h); if(v) out.push({date:v.date,txt:T('vetAppt')+(v.time?' '+T('atTime').replace('{t}',v.time):'')+(v.who?' · '+v.who:''),sec:'vet'});
   const bh=behavNext(h); if(bh) out.push({date:bh.date,txt:T('bhAppt')+(bh.who?' · '+bh.who:''),sec:'behav',lead:2}); /* comportementaliste : rappel 2 jours avant + le jour J */
   const g=groomNext(h); if(g) out.push({date:g.date,txt:T('groomAppt')+(g.who?' · '+g.who:''),sec:'groom',lead:2}); /* toilettage : rappel 2 jours avant + le jour J */
   h.meds.forEach(m=>{ if(!m.start||m.stop) return; const end=medEnd(m); if(t>=m.start && t<=end) out.push({date:t,txt:`${T('medGive')} ${m.name}${m.dose?' ('+m.dose+')':''} · ${T('mf_'+medFreqOn(m,t))}${medWhen(m)?' · '+medWhen(m):''}`,sec:'meds'}); });
@@ -2598,7 +2601,7 @@ function sterTxt(d){ const st=H(d).steril; if(st.done===null) return ''; const g
 const TILES=[['vet','hVet'],['osteo','hOsteo'],['groom','hGroom'],['behav','hBehav'],['vacc','hVacc'],['meds','hMeds'],['para','hPara'],['verm','hVerm'],['weight','hWeight'],['allergy','hAllergy']].map(([k,l])=>[k,l,`<img src="img/carnet-${k}.webp" alt="" width="56" height="56" loading="lazy">`]);
 function tileInfo(h,k){
   if(k==='vacc'){ const d=dogs[selDog]; const n=VACC_KINDS(d).map(x=>vaccNext(h,x)).filter(Boolean).sort()[0]; return n?{n}:{empty:!h.vacc.length}; }
-  if(k==='verm'||k==='para'||k==='osteo'){ const n=secNext(h,k); return n?{n}:{empty:!h[k].items.length}; }
+  if(k==='verm'||k==='para'||k==='osteo'){ const n=secNext(h,k); return n?(k==='osteo'?{n,lbl:'osBook'}:{n}):{empty:!h[k].items.length}; }
   if(k==='behav'){ const v=behavNext(h); if(v) return {n:v.date}; const open=h.btask.filter(x=>!x.done).length; return {txt:open?T('bhTasksLeft').replace('{n}',open):(h.behav.length?T('vetCount').replace('{n}',h.behav.length):''),empty:!h.behav.length&&!h.bgoal.length&&!h.btask.length}; }
   if(k==='groom'){ const v=groomNext(h); return v?{n:v.date}:{txt:h.groom.length?T('vetCount').replace('{n}',h.groom.length):'',empty:!h.groom.length}; }
   if(k==='vet'){ const v=vetNext(h); return v?{n:v.date}:{txt:h.vet.length?T('vetCount').replace('{n}',h.vet.length):'',empty:!h.vet.length}; }
@@ -2635,7 +2638,7 @@ function renderDogPage(){
   if(st.done===null) x+=`<div class="hs" id="sterAsk"><p class="hs-next" style="margin:0"><strong style="color:var(--ink)">${T('sterQ'+(d.sex==='f'?'F':d.sex==='m'?'M':'')).replace('{name}',esc(d.name))}</strong></p><div class="freq"><button type="button" data-ster="1">${T('yes')}</button><button type="button" data-ster="0">${T('no')}</button></div><div class="ster-row hidden" id="sterDateRow"><div class="field"><label class="lbl" for="st-date">${T('sterilDate')}</label><input type="date" id="st-date"></div><div class="field"><button type="button" class="btn btn-dark" id="st-ok">${T('validate')}</button></div></div></div>`;
   const near=rem.filter(soon), later=rem.find(r=>!soon(r));
   x+=`<div class="todo"><h3>${T('todoT')}</h3>${near.length?`<ul>${near.map(r=>`<li class="${remClass(r.date)}" data-go="${r.sec}"><span class="dot"></span><span><strong>${esc(r.txt)}</strong><br>${remWhen(r.date)}</span></li>`).join('')}</ul>`:`<p class="hs-empty">${T(rem.length?'todoNone5':'todoNone')}</p>`}${later?`<p class="hs-empty" style="margin-top:8px">${T('laterLbl')} <strong>${esc(later.txt)}</strong> · ${fmtD(later.date)}</p>`:''}</div>`;
-  x+=`<div class="h-grid">${TILES.map(([k,l,ic])=>{ const i=tileInfo(h,k); const cls=i.n?remClass(i.n):''; return `<button type="button" class="h-tile ${cls}" data-open="${k}"><span class="h-ic" aria-hidden="true">${ic}</span><span class="h-t">${T(l)}</span><span class="h-s">${i.n?`${T('nextLbl')} <strong>${i.n<todayISO()?T('late'):fmtD(i.n)}</strong>`:esc(i.txt|| (i.empty?T('toComplete'):''))}</span></button>`; }).join('')}</div>`;
+  x+=`<div class="h-grid">${TILES.map(([k,l,ic])=>{ const i=tileInfo(h,k); const cls=i.n?remClass(i.n):''; return `<button type="button" class="h-tile ${cls}" data-open="${k}"><span class="h-ic" aria-hidden="true">${ic}</span><span class="h-t">${T(l)}</span><span class="h-s">${i.n?`${T(i.lbl||'nextLbl')} <strong>${i.n<todayISO()?T('late'):fmtD(i.n)}</strong>`:esc(i.txt|| (i.empty?T('toComplete'):''))}</span></button>`; }).join('')}</div>`;
   x+=`<p class="hs-tip">🔔 ${T('remNote')}</p>`;
   if(!isCat(d)&&!(d.lost&&d.lost.active)) x+=`<button type="button" class="btn btn-lost dp-lost-btn" id="dp-lostbtn">🚨 ${T('lostBtn')}</button>`;
   if(d.lost&&d.lost.active) x=`<button type="button" class="lost-banner" id="dp-lost">🚨 <span>${T('lostBanner').replace('{name}',esc(d.name)).replace('{date}',fmtD(d.lost.date))}</span>${ICON_CHEV}</button>`+x;
@@ -2653,7 +2656,7 @@ function freqBlock(h,k){
   const sec=h[k], n=secNext(h,k), custom=sec.freq==='custom'||sec.freq==='free';
   return `<div class="hs"><p class="freq-lbl">${T(k==='osteo'?'freqQ2':'freqQ')}</p><div class="freq" data-freq="${k}">${freqsFor(dogs[selDog],k).map(o=>`<button type="button" data-f="${o}" aria-pressed="${o===sec.freq}">${T('f_'+o)}</button>`).join('')}</div>
   ${custom?`<div class="field"><label class="lbl" for="cust-next">${T('nextDate')}</label><input type="date" id="cust-next" value="${sec.customNext||''}"></div>`:''}
-  <p class="hs-next">${n?`${T('nextLbl')} <strong>${fmtD(n)}</strong>`:(custom?'':T('nextAfter'))}</p></div>`;
+  <p class="hs-next">${n?`${T(k==='osteo'?'osBook':'nextLbl')} <strong>${fmtD(n)}</strong>`:(custom?'':T('nextAfter'))}</p></div>`;
 }
 function openSec(k){ curSec=k; renderSec(); show('hsec'); }
 function renderSec(){
@@ -2664,7 +2667,7 @@ function renderSec(){
   if(k==='verm'||k==='para') x+=(k==='para'&&(isCat(d)||nCats())?`<p class="perm-warn">⚠️ ${T(isCat(d)?'permCat':'permDog')}</p>`:'')+freqBlock(h,k)+`<p class="hs-tip">${T((k==='verm'?'tipVerm':'tipPara')+(isCat(d)?'Cat':''))}</p><h3 class="sec-title">${T('history')}</h3>`+itemsList(k,h[k].items,v=>`<strong>${esc(v.prod||'—')}</strong>${v.qty?' · '+esc(v.qty):''}<small>${fmtD(v.date)}</small>`);
   if(k==='osteo') x+=osteoPro(h)+freqBlock(h,k)+`<h3 class="sec-title">${T('history')}</h3>`+itemsList('osteo',h.osteo.items,v=>`<strong>${fmtD(v.date)}</strong>${v.note?`<small>${esc(v.note)}</small>`:''}`)+`<div class="vet-docs"><h3 class="sec-title">📎 ${T('osteoDocsT')}</h3>${docsBlock(h.osteoDocs,'osteoDocHelp')}</div>`+osteoFind();
   if(k==='vet'){ const up=h.vet.map((v,i)=>({v,i})).filter(o=>o.v.date>=t).sort((a,b)=>a.v.date.localeCompare(b.v.date)), past=h.vet.map((v,i)=>({v,i})).filter(o=>o.v.date<t).sort((a,b)=>b.v.date.localeCompare(a.v.date));
-    const row=({v,i},open)=>`<li class="hs-item" data-vq="${esc(vqNorm([fmtD(v.date),v.date,v.who,v.what,v.note].join(' ')))}"><details class="txt" ${open?'open':''}><summary><strong>${fmtD(v.date)}</strong>${v.who?' · '+esc(v.who):''}</summary>${v.what?`<p class="vd"><b>${T('vetWhatS')}</b> ${esc(v.what)}</p>`:''}${v.note?`<p class="vd"><b>${T('vetNoteS')}</b> ${esc(v.note)}</p>`:''}${!v.what&&!v.note?`<p class="vd">${T('noDetail')}</p>`:''}<div class="vet-act"><button type="button" class="hs-add" data-edit-vet="${i}">✏️ ${T('edit')}</button><button type="button" class="hs-add del" data-del-item="vet:${i}">🗑️ ${T('delAction')}</button></div></details></li>`;
+    const row=({v,i},open)=>`<li class="hs-item" data-vq="${esc(vqNorm([fmtD(v.date),v.date,v.who,v.what,v.note].join(' ')))}"><details class="txt" ${open?'open':''}><summary><strong>${fmtD(v.date)}${v.time?' · '+esc(v.time):''}</strong>${v.who?' · '+esc(v.who):''}</summary>${v.what?`<p class="vd"><b>${T('vetWhatS')}</b> ${esc(v.what)}</p>`:''}${v.note?`<p class="vd"><b>${T('vetNoteS')}</b> ${esc(v.note)}</p>`:''}${!v.what&&!v.note?`<p class="vd">${T('noDetail')}</p>`:''}<div class="vet-act"><button type="button" class="hs-add" data-edit-vet="${i}">✏️ ${T('edit')}</button><button type="button" class="hs-add del" data-del-item="vet:${i}">🗑️ ${T('delAction')}</button></div></details></li>`;
     x+=osteoPro(h,'vet')+`<h3 class="sec-title">${T('vetNext')}</h3>${up.length?`<ul class="hs-list">${up.map(o=>row(o,false)).join('')}</ul>`:`<p class="hs-empty">${T('vetNone')}</p>`}<h3 class="sec-title">${T('vetPast')}</h3>${past.length?`<form class="cm-search vq-bar" role="search" onsubmit="return false"><span aria-hidden="true">🔍</span><input type="search" id="vq" placeholder="${T('vqPh')}" aria-label="${T('vqPh')}" autocomplete="off" enterkeyhint="search"></form><p class="hs-empty hidden" id="vq-none"></p><ul class="hs-list" id="vq-list">${past.map((o,n)=>row(o,n===0)).join('')}</ul>`:`<p class="hs-empty">${T('hEmpty')}</p>`}`+`<div class="vet-docs"><h3 class="sec-title">📎 ${T('alDocsT')}</h3>${docsBlock(h.vetDocs)}</div>`+`<button type="button" class="d-row op-find" id="vt-find"><span class="d-lbl">🔎 ${T('vtFind')}</span>${ICON_CHEV}</button>`; }
   if(k==='groom'){ const up=h.groom.map((v,i)=>({v,i})).filter(o=>o.v.date>=t).sort((a,b)=>a.v.date.localeCompare(b.v.date)), past=h.groom.map((v,i)=>({v,i})).filter(o=>o.v.date<t).sort((a,b)=>b.v.date.localeCompare(a.v.date));
     const row=({v,i},open)=>`<li class="hs-item"><details class="txt" ${open?'open':''}><summary><strong>${fmtD(v.date)}${v.time?' · '+esc(v.time):''}</strong>${v.who?' · '+esc(v.who):''}</summary>${v.what?`<p class="vd"><b>${T('grWhatS')}</b> ${esc(v.what)}</p>`:''}${v.note?`<p class="vd"><b>${T('vetNoteS')}</b> ${esc(v.note)}</p>`:''}${!v.what&&!v.note?`<p class="vd">${T('noDetail')}</p>`:''}<div class="vet-act"><button type="button" class="hs-add" data-edit-groom="${i}">✏️ ${T('edit')}</button><button type="button" class="hs-add del" data-del-item="groom:${i}">🗑️ ${T('delAction')}</button></div></details></li>`;
@@ -2778,7 +2781,7 @@ function openHForm(key,editIdx){
   if(key==='bgoal') b=fld('hf-what',T('bgWhat'),'text',eo.text||'',`placeholder="${T('bgEx')}"`)+fld('hf-note',T('bNote'),'textarea',eo.note||'');
   if(key==='btask') b=fld('hf-what',T('btWhat'),'text',eo.text||'',`placeholder="${T('btEx')}"`)+fld('hf-when',T('btWhen'),'text',eo.when||'',`placeholder="${T('btWhenEx')}"`)+fld('hf-note',T('bNote'),'textarea',eo.note||'');
   if(key==='groom') b=fld('hf-date',T('dateVisit'),'date',eg.date||t)+fld('hf-time',T('grTime'),'time',eg.time||'')+proWhoField(eg,'groom')+fld('hf-what',T('grWhat'),'textarea',eg.what||'')+fld('hf-note',T('grNote'),'textarea',eg.note||'');
-  if(key==='vet') b=fld('hf-date',T('dateVisit'),'date',ev.date||t)+vetWhoField(ev)+fld('hf-what',T('vetWhat'),'textarea',ev.what||'')+fld('hf-note',T('vetNote'),'textarea',ev.note||'')+`<p class="hs-tip">${T('vetTip')}</p>`;
+  if(key==='vet') b=`<div class="row2">`+fld('hf-date',T('dateVisit'),'date',ev.date||t)+fld('hf-time',T('grTime'),'time',ev.time||'')+`</div>`+vetWhoField(ev)+fld('hf-what',T('vetWhat'),'textarea',ev.what||'')+fld('hf-note',T('vetNote'),'textarea',ev.note||'')+`<p class="hs-tip">${T('vetTip')}</p>`;
   if(key==='meds') b=fld('hf-name',T('medName'))+fld('hf-dose',T('qty'),'text','',`placeholder="${T('qtyEx')}"`)+`<div class="field"><label class="lbl" for="hf-freq">${T('medFreq')}</label><select id="hf-freq">${MED_FREQS.map(f=>`<option value="${f}">${T('mf_'+f)}</option>`).join('')}</select></div><div class="row2 meds-row">`+fld('hf-start',T('medStart'),'date',t)+fld('hf-days',T('medDays'),'number','7','min="1" inputmode="numeric"')+`</div><div id="hf-steps"></div><button type="button" class="hs-add md-addstep" id="hf-addstep">+ ${T('medAddStep')}</button><p class="hs-tip md-tip">${T('medStepTip')}</p><div class="field"><span class="lbl">${T('medWhenQ')}</span><div class="md-when" id="hf-when">${MED_WHEN.map(w=>`<label class="md-w"><input type="checkbox" value="${w}"><span>${T('mw_'+w)}</span></label>`).join('')}</div></div>`+fld('hf-note',T('medNote'),'textarea','',`placeholder="${T('medNoteEx')}"`)+`<label class="check"><input type="checkbox" id="hf-remind" checked><span>${T('medRemind')}</span></label>`;
   const hh=H(dogs[selDog]), ed=hfEdit>=0?({allergy:hh.allergies,alfood:hh.alFood,alcare:hh.alCare,alinj:hh.desens.items}[key]||[])[hfEdit]||{}:{};
   if(key==='osteopro'||key==='vetpro'||key==='behavpro'||key==='groompro'){ const o=key==='vetpro'?hh.vetPro:key==='behavpro'?hh.behavPro:key==='groompro'?hh.groomPro:hh.osteoPro; b=fld('hf-name',T(key==='vetpro'?'vpName':key==='behavpro'?'bpName':key==='groompro'?'gpName':'opName'),'text',o.name||'')+fld('hf-tel',T('vmTel'),'tel',o.tel||'','inputmode="tel"')+fld('hf-addr',T('opAddr'),'text',o.addr||'',(key==='groompro'||key==='behavpro')?'':`placeholder="${T('opAddrEx')}"`)+fld('hf-mail',T('opMail'),'email',o.email||'','autocapitalize="off"')+fld('hf-note',T('alNote'),'textarea',o.note||''); }
@@ -2801,7 +2804,7 @@ function submitHForm(e){
   if(hfKey==='behav'){ if(!need(v('hf-date'))) return; const o={date:v('hf-date'),time:v('hf-time'),who:proWhoValue('behav'),what:v('hf-what').trim(),note:v('hf-note').trim()}; if(hfEdit>=0) h.behav[hfEdit]=o; else h.behav.push(o); }
   if(hfKey==='bgoal'||hfKey==='btask'){ if(!need(v('hf-what').trim())) return; const old=hfEdit>=0?h[hfKey][hfEdit]:{}; const o={text:v('hf-what').trim(),note:v('hf-note').trim(),done:!!old.done,added:old.added||todayISO()}; if(old.doneOn) o.doneOn=old.doneOn; if(hfKey==='btask') o.when=v('hf-when').trim(); if(hfEdit>=0) h[hfKey][hfEdit]=o; else h[hfKey].push(o); }
   if(hfKey==='groom'){ if(!need(v('hf-date'))) return; const o={date:v('hf-date'),time:v('hf-time'),who:proWhoValue('groom'),what:v('hf-what').trim(),note:v('hf-note').trim()}; if(hfEdit>=0) h.groom[hfEdit]=o; else h.groom.push(o); }
-  if(hfKey==='vet'){ if(!need(v('hf-date'))) return; const o={date:v('hf-date'),who:vetWhoValue(),what:v('hf-what').trim(),note:v('hf-note').trim()}; if(hfEdit>=0) h.vet[hfEdit]=o; else h.vet.push(o); }
+  if(hfKey==='vet'){ if(!need(v('hf-date'))) return; const o={date:v('hf-date'),time:v('hf-time')||'',who:vetWhoValue(),what:v('hf-what').trim(),note:v('hf-note').trim()}; if(hfEdit>=0) h.vet[hfEdit]=o; else h.vet.push(o); }
   if(hfKey==='meds'){ if(!need(v('hf-name').trim()&&v('hf-start'))) return; const more=[...document.querySelectorAll('#hf-steps .md-step')].map(r=>({freq:r.querySelector('select').value,days:Math.max(1,parseInt(r.querySelector('input').value,10)||1)})); const o={name:v('hf-name').trim(),dose:v('hf-dose').trim(),freq:v('hf-freq'),start:v('hf-start'),days:Math.max(1,parseInt(v('hf-days'),10)||1),remind:$('#hf-remind').checked}; const nt=v('hf-note').trim(); if(nt) o.note=nt; const wh=[...document.querySelectorAll('#hf-when input:checked')].map(i=>i.value); if(wh.length) o.when=wh; if(more.length) o.more=more; h.meds.push(o); }
   if(hfKey==='osteopro'||hfKey==='vetpro'||hfKey==='behavpro'||hfKey==='groompro'){ h[hfKey==='vetpro'?'vetPro':hfKey==='behavpro'?'behavPro':hfKey==='groompro'?'groomPro':'osteoPro']={name:v('hf-name').trim(),tel:v('hf-tel').trim(),addr:v('hf-addr').trim(),email:v('hf-mail').trim(),note:v('hf-note').trim()}; }
   const put=(arr,o)=>{ if(hfEdit>=0) arr[hfEdit]=o; else arr.push(o); };
@@ -2809,7 +2812,7 @@ function submitHForm(e){
   if(hfKey==='alfood'){ if(!need(v('hf-name').trim())) return; put(h.alFood,{name:v('hf-name').trim(),since:v('hf-date'),note:v('hf-note').trim()}); }
   if(hfKey==='alcare'){ if(!need(v('hf-name').trim())) return; put(h.alCare,{name:v('hf-name').trim(),when:v('hf-when').trim(),note:v('hf-note').trim()}); }
   if(hfKey==='alinj'){ if(!need(v('hf-date'))) return; put(h.desens.items,{date:v('hf-date'),qty:v('hf-qty').trim(),note:v('hf-note').trim()}); h.desens.prod=v('hf-prod').trim(); calM=v('hf-date').slice(0,7); }
-  const wasNew=hfEdit<0; saveDogs(); $('#hform').classList.add('hidden'); renderSec();
+  const wasNew=hfEdit<0; saveDogs(); $('#hform').classList.add('hidden'); rdvPending=null; renderSec();
   if(wasNew&&NOTIF_CARE.includes(hfKey)) setTimeout(()=>askNotif('r'),500);
 }
 
@@ -2905,6 +2908,17 @@ async function openPerdu(id){
     sharePoster(d); };
 }
 let perduPending=null, perduFrom='';
+/* ?rdv=vet&dog=…&date=…&time=… : ouvre le rendez-vous à compléter */
+let rdvPending=null;
+function rdvFind(q){ const p=new URLSearchParams(q), k=p.get('dog')||'', date=p.get('date')||'', time=p.get('time')||'';
+  let di=dogs.findIndex(d=>d.sid&&d.sid===k); if(di<0&&/^i\d+$/.test(k)) di=+k.slice(1); if(!dogs[di]) return null;
+  const vl=H(dogs[di]).vet; let vi=vl.findIndex(v=>v.date===date&&(v.time||'')===time); if(vi<0) vi=vl.findIndex(v=>v.date===date); return vi<0?null:[di,vi]; }
+/* le compte finit de se connecter pendant que la fiche est ouverte : on la garde telle quelle, avec ce qui est déjà écrit */
+function rdvKeep(q){ if(curScreen!=='hsec'||hfKey!=='vet'||$('#hform').classList.contains('hidden')) return false; const f=rdvFind(q); if(!f) return false; selDog=f[0]; hfEdit=f[1]; return true; }
+function openRdv(q){ const f=rdvFind(q); if(!f) return false; const [di,vi]=f;
+  try{ window.history.replaceState(null,'',location.pathname); }catch(e){} /* « history » seul = la liste des résultats du test */
+  selDog=di; renderDogPage(); show('dogpage'); openSec('vet'); openHForm('vet',vi); setTimeout(()=>{ const w=$('#hf-what'); if(w&&!w.value) w.focus(); },350); return true; }
+if('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message',e=>{ const m=e.data||{}; if(m.type==='swouf-rdv'&&typeof m.q==='string') openRdv(m.q); });
 function leavePerdu(){ perduPending=null; try{ history.replaceState(null,'',location.pathname); }catch(e){} if(perduFrom==='perdus'){ perduFrom=''; return openPerdus(); } if(profile) goHome(); else show('welcome'); }
 if('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message',e=>{ const m=e.data||{}; if(m.type==='swouf-perdu'&&/^[0-9a-f-]{36}$/i.test(m.id||'')){ perduFrom=''; openPerdu(m.id); } });
 async function stopLostAlert(d){ try{ if(sb&&sbUser&&d.lost&&d.lost.alertId) await sb.from('lost_alerts').update({active:false}).eq('id',d.lost.alertId); }catch(e){} }
@@ -3120,7 +3134,7 @@ function cropDone(){ const k=CR.base*CR.z, left=CR.S/2+CR.x-CR.w*k/2, top=CR.S/2
   $('#crop-change').onclick=()=>{ $('#crop').classList.add('hidden'); $('#df-photo').value=''; $('#df-photo').click(); };
 })();
 function openRefuges(){ $('#refBody').innerHTML=`<h1 class="pg-title">${T('dRefuges')}</h1>`+refugePanel(); show('refpage'); }
-function goHome(){ setTimeout(perdusCount,300); if(perduPending){ const id=perduPending; perduPending=null; return openPerdu(id); } if(profile){ renderDash(); show('dash'); } else show('welcome'); }
+function goHome(){ setTimeout(perdusCount,300); if(rdvPending){ const q=rdvPending; rdvPending=null; if(rdvKeep(q)||openRdv(q)) return; } if(perduPending){ const id=perduPending; perduPending=null; return openPerdu(id); } if(profile){ renderDash(); show('dash'); } else show('welcome'); }
 function goBack(){ if(curScreen==='shop') return show('shops'); if(curScreen==='lost') return (renderDogPage(),show('dogpage')); if(curScreen==='dogform') return (editDog>=0 && prevScreen==='dogpage') ? (renderDogPage(),show('dogpage')) : goHome(); if(curScreen==='vets') return prevScreen==='hsec' ? (renderSec(),show('hsec')) : goHome(); if(curScreen==='hsec') return (renderDogPage(),show('dogpage')); if(curScreen==='dogpage') return (prevScreen==='dogs') ? (renderDogs(),show('dogs')) : goHome(); if(curScreen==='signup') return editing ? (editing=false,renderMe(),show('me')) : show('welcome'); goHome(); }
 
 /* ===== Quiz ===== */
@@ -3796,7 +3810,7 @@ $('#df-breedQ').addEventListener('focus',breedSugg);
 $('#df-breedQ').addEventListener('blur',()=>setTimeout(()=>$('#df-sugg').classList.add('hidden'),150));
 $('#df-ster').addEventListener('change',()=>$('#df-sterdF').classList.toggle('hidden',$('#df-ster').value!=='1'));
 $('#hfForm').addEventListener('submit',submitHForm);
-$('#hf-cancel').onclick=()=>$('#hform').classList.add('hidden');
+$('#hf-cancel').onclick=()=>{ rdvPending=null; $('#hform').classList.add('hidden'); };
 $('#hform').onclick=e=>{ if(e.target.id==='hform') $('#hform').classList.add('hidden'); };
 $('#df-photo').onchange=e=>pickPhoto(e.target.files[0]);
 $('#df-del').onclick=()=>askConfirm(T(formKind==='cat'?'dfDelCatQ':'dfDelQ'),()=>{ dogs.splice(editDog,1); store.set('swouf-dogs',dogs); selDog=0; goHome(); });
@@ -4070,7 +4084,7 @@ async function ensurePushSub(){
 async function testPush(){
   try{ if(Notification.permission==='granted') await ensurePushSub(); }catch(e){}
   try{ const {data}=await sb.auth.getSession(); const tok=data&&data.session&&data.session.access_token;
-    const r=await fetch(SB_URL+'/functions/v1/notifications?action=test',{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+tok,'Content-Type':'application/json'},body:JSON.stringify({title:'Swouf 🐾',body:T('npTestBody')})});
+    const r=await fetch(SB_URL+'/functions/v1/notifications?action=test',{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+tok,'Content-Type':'application/json'},body:JSON.stringify({title:'Swouf',body:T('npTestBody')})});
     const j=await r.json(); toast(j.sent?T('npTestOk'):T('npTestNone'));
   }catch(e){ toast(T('npErr')); }
 }
@@ -4089,17 +4103,20 @@ async function setNotifPref(k,v){ profile.notif=Object.assign({r:true,p:false},p
 /* rappels calculés ici (mêmes règles que « À prévoir ») et envoyés à Supabase, qui les expédie le bon matin */
 function buildPushRows(){
   /* heure d'envoi (heure de Bruxelles, minutes après minuit) : 8 h par défaut, 11 h 30 pour « Midi », 17 h pour « Soir » */
-  const t=todayISO(), nd=new Date(), nowMin=nd.getHours()*60+nd.getMinutes(), out=[], add=(on,title,body,slot)=>{ slot=slot||480; if(on>t||(on===t&&slot>nowMin+5)) out.push({send_on:on,title,body,url:'./',slot}); };
-  (dogs||[]).forEach(d=>{ const h=H(d);
+  const t=todayISO(), nd=new Date(), nowMin=nd.getHours()*60+nd.getMinutes(), out=[], add=(on,title,body,slot,url)=>{ slot=slot||480; if(on>t||(on===t&&slot>nowMin+5)) out.push({send_on:on,title,body,url:url||'./',slot}); };
+  (dogs||[]).forEach((d,di)=>{ const h=H(d);
+    /* 1 h après chaque rendez-vous vétérinaire pas encore complété (sans heure : à 18 h) */
+    h.vet.forEach(v=>{ if(!v.date||v.what||v.note) return; const m=/^(\d{1,2}):(\d{2})/.exec(v.time||''), sl=m?Math.min(+m[1]*60+(+m[2])+60,1410):1080;
+      add(v.date,d.name,T('npVetAfter').replace('{name}',d.name),sl,'./?rdv=vet&dog='+encodeURIComponent(d.sid||('i'+di))+'&date='+v.date+(v.time?'&time='+encodeURIComponent(v.time):'')); });
     reminders(d).forEach(r=>{ if(r.sec==='meds') return; const lead=r.lead||REM_DAYS;
-      add(addDays(r.date,-lead),'🐾 '+d.name,T('npSoon').replace('{what}',r.txt).replace('{n}',lead).replace('{date}',fmtD(r.date)));
-      add(r.date,'🐾 '+d.name,T('npToday').replace('{what}',r.txt)); });
+      add(addDays(r.date,-lead),d.name,T('npSoon').replace('{what}',r.txt).replace('{n}',lead).replace('{date}',fmtD(r.date)),0,'./?n='+r.sec);
+      add(r.date,d.name,T('npToday').replace('{what}',r.txt),0,'./?n='+r.sec); });
     h.meds.forEach(m=>{ if(!m.remind||!m.start) return; const end=medEnd(m), n=Math.min(medTotal(m),60); /* toutes les étapes, et rien après « Arrêté plus tôt » */
       const w=(m.when||[]).filter(x=>MED_WHEN.includes(x)), morn=w.filter(x=>x!=='noon'&&x!=='pm'), what=m.name+(m.dose?' ('+m.dose+')':'');
       /* un rappel à 8 h (matin, ou aucun moment coché), un à 11 h 30 si « Midi », un à 17 h si « Soir » */
       const slots=[]; if(!w.length||morn.length) slots.push([480,morn.map(x=>T('mw_'+x)).join(', ')]); if(w.includes('noon')) slots.push([690,T('mw_noon')]); if(w.includes('pm')) slots.push([1020,T('mw_pm')]);
       for(let i=0;i<n;i++){ const day=addDays(m.start,i); if(day>end) break;
-        slots.forEach(([sl,lbl])=>add(day,'💊 '+d.name,T('npMed').replace('{what}',what+' · '+T('mf_'+medFreqOn(m,day))+(lbl?' · '+lbl:'')),sl)); } }); });
+        slots.forEach(([sl,lbl])=>add(day,d.name,T('npMed').replace('{what}',what+' · '+T('mf_'+medFreqOn(m,day))+(lbl?' · '+lbl:'')),sl,'./?n=meds')); } }); });
   return out.slice(0,500);
 }
 async function syncReminders(){ if(!sb||!sbUser||!cloudPulled) return; try{ const rows=buildPushRows(); await sb.from('reminders').delete().eq('user_id',sbUser.id).eq('sent',false).neq('url','./admin/'); if(rows.length) await sb.from('reminders').insert(rows); }catch(e){} }
@@ -4121,6 +4138,7 @@ function renderNotifUI(){
   let l=(profile&&profile.lang)||store.get('swouf-lang',''); if(!l){ const n=(navigator.language||'fr').slice(0,2); l=['fr','en','nl'].includes(n)?n:'fr'; }
   setLang(l); goHome();
   cloudInit(); renderCloudUI();
+  if(new URLSearchParams(location.search).get('rdv')){ rdvPending=location.search; openRdv(location.search); setTimeout(()=>{ rdvPending=null; },8000); }
   const pid=new URLSearchParams(location.search).get('perdu'); if(pid&&/^[0-9a-f-]{36}$/i.test(pid)){ perduPending=pid; openPerdu(pid); setTimeout(()=>{ perduPending=null; },8000); }
 })();
 
