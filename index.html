@@ -2919,7 +2919,7 @@ function openRdv(q){ const f=rdvFind(q); if(!f) return false; const [di,vi]=f;
   try{ window.history.replaceState(null,'',location.pathname); }catch(e){} /* « history » seul = la liste des résultats du test */
   selDog=di; renderDogPage(); show('dogpage'); openSec('vet'); openHForm('vet',vi); setTimeout(()=>{ const w=$('#hf-what'); if(w&&!w.value) w.focus(); },350); return true; }
 if('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message',e=>{ const m=e.data||{}; if(m.type==='swouf-rdv'&&typeof m.q==='string') openRdv(m.q); });
-function leavePerdu(){ perduPending=null; try{ history.replaceState(null,'',location.pathname); }catch(e){} if(perduFrom==='perdus'){ perduFrom=''; return openPerdus(); } if(profile) goHome(); else show('welcome'); }
+function leavePerdu(){ perduPending=null; try{ window.history.replaceState(null,'',location.pathname); }catch(e){} if(perduFrom==='perdus'){ perduFrom=''; return openPerdus(); } if(profile) goHome(); else show('welcome'); }
 if('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message',e=>{ const m=e.data||{}; if(m.type==='swouf-perdu'&&/^[0-9a-f-]{36}$/i.test(m.id||'')){ perduFrom=''; openPerdu(m.id); } });
 async function stopLostAlert(d){ try{ if(sb&&sbUser&&d.lost&&d.lost.alertId) await sb.from('lost_alerts').update({active:false}).eq('id',d.lost.alertId); }catch(e){} }
 function posterHTML(d){ const l=d.lost, info=[breedName(d.breed),d.sex?T(d.sex==='m'?'male':'female'):'',ageTxt(d.birth)].filter(Boolean).join(' · ');
